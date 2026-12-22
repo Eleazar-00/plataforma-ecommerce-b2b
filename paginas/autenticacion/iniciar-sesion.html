@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      
+      
+    <section class="auth-contenedor">
+      <div class="auth-encabezado">
+        <h1>Iniciar Sesión en Trimexi.com</h1>
+        <p>Accede a tu panel de Comprador, Proveedor o Administrador mediante Supabase Auth.</p>
+      </div>
+
+      <form id="form-login" data-accion="iniciar-sesion-supabase">
+        <div class="campo">
+          <label class="campo__etiqueta" for="login-correo">Correo electrónico corporativo <span class="campo__obligatorio">*</span></label>
+          <input id="login-correo" name="correo" type="email" class="campo__input" minlength="5" maxlength="50" required placeholder="usuario@empresa.com.mx">
+          <span class="campo__ayuda">Máximo 50 caracteres.</span>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="login-password">Contraseña <span class="campo__obligatorio">*</span></label>
+          <input id="login-password" name="password" type="password" class="campo__input" minlength="6" maxlength="72" required placeholder="••••••••">
+          <span class="campo__ayuda">Entre 6 y 72 caracteres (compatible con cuentas existentes en Supabase Auth).</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; font-size:0.88rem;">
+          <a href="recuperar-contrasena.html">¿Olvidaste tu contraseña?</a>
+        </div>
+        <button type="submit" class="boton boton--primario" style="width:100%;" data-accion="iniciar-sesion-supabase">Ingresar a la plataforma</button>
+      </form>
+
+      <div class="auth-pie">
+        ¿Tu empresa aún no está registrada? <a href="registro.html">Crear cuenta gratis</a>
+      </div>
+    </section>
+    
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

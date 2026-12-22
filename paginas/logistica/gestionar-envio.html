@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Envíos — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Registro de envíos</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="proveedor" data-activo="gestionar-envio"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Registro y Actualización de Envíos</h1>
+        <p class="pagina-cabecera__subtitulo">Registra la empresa transportista externa, número de guía, fecha estimada y estado de entrega (solo para pedidos con pago confirmado).</p>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <form id="form-registro-envio" data-accion="guardar-registro-envio">
+        <div class="formulario-grid">
+          <div class="campo">
+            <label class="campo__etiqueta">Pedido pagado / en preparación <span class="campo__obligatorio">*</span></label>
+            <select id="envio-pedido" class="campo__select" name="id_pedido" required>
+              <option value="">Cargando pedidos para preparar…</option>
+            </select>
+            <span class="campo__ayuda" id="envio-comprador-info"></span>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta">Estado logístico <span class="campo__obligatorio">*</span></label>
+            <select class="campo__select" name="estado" required>
+              <option value="en_preparacion">En preparación</option>
+              <option value="enviado" selected>Enviado / En tránsito</option>
+              <option value="entregado">Entregado</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="envio-transportista">Empresa transportista externa (Paquetería) <span class="campo__obligatorio">*</span></label>
+            <input id="envio-transportista" type="text" class="campo__input" name="transportista" placeholder="Ej. Paquetexpress, DHL, Estafeta" minlength="2" maxlength="50" required>
+            <span class="campo__ayuda">Máximo 50 caracteres.</span>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="envio-guia">Número de guía <span class="campo__obligatorio">*</span></label>
+            <input id="envio-guia" type="text" class="campo__input texto-mono" name="numero_guia" placeholder="Ej. PQX-9988776655" minlength="5" maxlength="30" pattern="[A-Za-z0-9-]{5,30}" required>
+            <span class="campo__ayuda">Entre 5 y 30 caracteres (solo letras, números y guiones).</span>
+          </div>
+          <div class="campo"><label class="campo__etiqueta">Costo de envío (MXN) <span class="campo__obligatorio">*</span></label><input type="number" step="0.01" min="0" max="9999999999.99" class="campo__input" name="costo_envio" value="450.00" required></div>
+          <div class="campo"><label class="campo__etiqueta">Fecha estimada de entrega <span class="campo__obligatorio">*</span></label><input type="date" class="campo__input" name="fecha_estimada" required></div>
+        </div>
+        <div class="formulario-acciones">
+          <button type="submit" class="boton boton--primario" data-accion="guardar-registro-envio">Guardar y notificar al comprador</button>
+        </div>
+      </form>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

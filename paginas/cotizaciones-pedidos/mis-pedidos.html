@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial de Pedidos — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Historial de pedidos</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="mis-pedidos"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Historial de Pedidos</h1>
+        <p class="pagina-cabecera__subtitulo">Consulta todos tus pedidos por folio, proveedor, importe y estado en el ciclo de vida.</p>
+      </div>
+    </div>
+    <div class="bloque-panel">
+      <div class="barra-filtros">
+        <input type="search" class="campo__input" maxlength="120" placeholder="Buscar por folio o proveedor…">
+        <select class="campo__select" data-accion="filtrar-pedidos-estado">
+          <option value="">Todos los estados</option>
+          <option value="pendiente_pago">Pendiente de pago</option>
+          <option value="pagado">Pagado</option>
+          <option value="en_preparacion">En preparación</option>
+          <option value="enviado">Enviado</option>
+          <option value="entregado">Entregado</option>
+          <option value="cerrado">Cerrado / Completado</option>
+          <option value="cancelado">Cancelado</option>
+          <option value="en_devolucion">En devolución</option>
+        </select>
+      </div>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Folio</th><th>Fecha</th><th>Proveedor</th><th class="texto-derecha">Total (MXN)</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="texto-mono">TMX-2026-000101</td><td>2026-12-05</td><td>TechDistribuidora MX</td>
+              <td class="texto-derecha">$161,472.00</td><td><span class="estado-pill estado-pill--advertencia">Pendiente de pago</span></td>
+              <td class="tabla-comercial__acciones">
+                <a href="detalle-pedido.html?folio=TMX-2026-000101" class="boton boton--borde boton--pequeno">Ver detalle</a>
+                <a href="../pagos/registrar-pago.html?folio=TMX-2026-000101" class="boton boton--primario boton--pequeno">Pagar</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="texto-mono">TMX-2026-000102</td><td>2026-12-01</td><td>Textiles Pacífico B2B</td>
+              <td class="texto-derecha">$7,830.00</td><td><span class="estado-pill estado-pill--info">Enviado</span></td>
+              <td class="tabla-comercial__acciones">
+                <a href="detalle-pedido.html?folio=TMX-2026-000102" class="boton boton--borde boton--pequeno">Ver detalle</a>
+                <a href="../logistica/seguimiento-pedido.html?folio=TMX-2026-000102" class="boton boton--secundario boton--pequeno">Seguimiento</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

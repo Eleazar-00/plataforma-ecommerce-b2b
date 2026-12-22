@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial de Pagos — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Historial de pagos</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="historial-pagos"></div>
+        <section class="panel-contenido">
+
+          <div class="pagina-cabecera">
+            <div>
+              <h1>Historial de Pagos y Verificación</h1>
+              <p class="pagina-cabecera__subtitulo">Consulta el estado real registrado por el servidor para pagos con pasarela Mercado Pago (3DS 2 / Webhook HMAC) y comprobantes de transferencia o depósito.</p>
+            </div>
+            <div class="pagina-cabecera__acciones">
+              <a href="registrar-pago.html" class="boton boton--primario">Realizar / registrar pago</a>
+            </div>
+          </div>
+
+          <div class="bloque-panel">
+            <div class="tabla-envoltura">
+              <table class="tabla-comercial">
+                <thead>
+                  <tr>
+                    <th>Folio pedido</th>
+                    <th>Pasarela / Método</th>
+                    <th>Referencia / Transacción</th>
+                    <th class="texto-derecha">Monto</th>
+                    <th>Fecha</th>
+                    <th>Estado real</th>
+                    <th>Verificación / Comprobante</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="7">Cargando historial de pagos desde Supabase…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

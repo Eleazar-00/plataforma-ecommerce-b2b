@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conciliación de Pagos — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Conciliación de pagos</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="proveedor" data-activo="conciliacion-pagos"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Conciliación de Pagos Recibidos</h1>
+        <p class="pagina-cabecera__subtitulo">Revisa comprobantes subidos por compradores y marca cada operación como Confirmada o Rechazada (con motivo obligatorio).</p>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Folio pedido</th><th>Comprador y contacto</th><th>Método / Referencia</th><th class="texto-derecha">Monto</th><th>Comprobante</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="tbody-conciliacion-pagos">
+            <tr><td colspan="7">Cargando pagos y pedidos por conciliar desde Supabase…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-rechazar-pago" role="dialog" aria-modal="true">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera"><h3>Rechazar comprobante de pago</h3><button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button></div>
+        <div class="modal-caja__cuerpo">
+          <div class="campo">
+            <label class="campo__etiqueta" for="input-motivo-rechazo-pago">Motivo obligatorio del rechazo <span class="campo__obligatorio">*</span></label>
+            <textarea id="input-motivo-rechazo-pago" name="motivo_rechazo" class="campo__textarea" minlength="5" maxlength="500" placeholder="Ej. Transferencia aún no reflejada o monto distinto al pedido…" required></textarea>
+          </div>
+        </div>
+        <div class="modal-caja__pie">
+          <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+          <button type="button" class="boton boton--peligro" data-accion="rechazar-pago-proveedor">Registrar rechazo y notificar</button>
+        </div>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

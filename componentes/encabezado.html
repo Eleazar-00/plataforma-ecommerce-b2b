@@ -1,0 +1,31 @@
+<!-- Componente reutilizable: Encabezado principal Trimexi.com -->
+<header class="encabezado" id="encabezado-principal">
+  <div class="barra-superior">
+    <div class="contenedor">
+      <a href="../../index.html" class="logo" title="Ir al inicio de Trimexi.com">
+        <span class="logo__texto">Trimexi.com</span>
+      </a>
+      <form class="busqueda" action="../../paginas/busqueda/resultados-busqueda.html" method="GET">
+        <div class="busqueda__grupo">
+          <select class="busqueda__categoria" name="categoria" aria-label="Categoría">
+            <option value="">Todas las categorías</option>
+            <option value="electronica">Electrónica</option>
+            <option value="ropa-textiles">Ropa y Textiles</option>
+            <option value="papeleria-oficina">Papelería y Oficina</option>
+            <option value="salud-belleza">Salud y Belleza</option>
+          </select>
+          <input type="search" class="busqueda__input" name="q" placeholder="Buscar productos al mayoreo o proveedores…" aria-label="Buscar en Trimexi.com">
+          <button type="submit" class="busqueda__boton" data-accion="buscar-catalogo">Buscar</button>
+        </div>
+      </form>
+      <div class="acciones-usuario">
+        <button type="button" class="boton-tema" id="boton-tema" aria-pressed="false" title="Alternar modo oscuro">🌙 Oscuro</button>
+        <a href="../../paginas/notificaciones/notificaciones.html" class="icono-accion" title="Notificaciones">🔔</a>
+        <a href="../../paginas/notificaciones/mensajes.html" class="icono-accion" title="Mensajes">✉️</a>
+        <a href="../../paginas/carrito/carrito.html" class="icono-accion" title="Carrito">🛒</a>
+        <a href="../../paginas/autenticacion/iniciar-sesion.html" class="boton boton--secundario boton--pequeno">Acceder</a>
+        <a href="../../paginas/autenticacion/registro.html" class="boton boton--primario boton--pequeno">Registrarse</a>
+      </div>
+    </div>
+  </div>
+</header>

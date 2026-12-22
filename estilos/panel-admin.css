@@ -1,0 +1,62 @@
+/* ============================================================================
+   PANEL-ADMIN.CSS — Estilos específicos del módulo administrativo (M10)
+   ============================================================================ */
+
+.admin-banner {
+  background: #1E293B;
+  color: #FFFFFF;
+  border-radius: var(--radio-borde-lg);
+  padding: var(--espaciado-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaciado-md);
+  flex-wrap: wrap;
+}
+
+.admin-banner h1 {
+  font-size: 1.4rem;
+  color: #FFFFFF;
+}
+
+.admin-banner p {
+  font-size: 0.88rem;
+  color: #CBD5E1;
+  margin-top: 0.2rem;
+}
+
+.expediente-verificacion {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: var(--espaciado-md);
+  margin-bottom: var(--espaciado-md);
+  background: #FAFAFA;
+}
+
+.expediente-verificacion__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espaciado-sm);
+  margin-bottom: var(--espaciado-sm);
+}
+
+.expediente-verificacion__docs {
+  display: flex;
+  gap: var(--espaciado-sm);
+  flex-wrap: wrap;
+  margin: var(--espaciado-sm) 0;
+}
+
+.bitacora-inmutable-aviso {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #EDE7F6;
+  color: #311B92;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.86rem;
+  font-weight: 600;
+}

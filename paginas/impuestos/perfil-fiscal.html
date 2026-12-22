@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Información Fiscal y Facturación — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Información fiscal</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="perfil-fiscal"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Información Fiscal y Facturación (México — IVA 16%)</h1>
+        <p class="pagina-cabecera__subtitulo">Administra tu RFC, régimen fiscal, uso de CFDI y descarga las facturas PDF/XML adjuntadas por tus proveedores.</p>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo">Datos fiscales de la empresa compradora</h2></div>
+      <form id="form-datos-fiscales" data-accion="guardar-datos-fiscales">
+        <div class="formulario-grid">
+          <div class="campo"><label class="campo__etiqueta">RFC (12 moral / 13 física) <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input texto-mono" name="rfc" value="DCN200101A01" minlength="12" maxlength="13" pattern="[A-Za-zÑñ&]{3,4}[0-9]{6}[A-Za-z0-9]{3}" required></div>
+          <div class="campo"><label class="campo__etiqueta">Razón social <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="razon_social" value="Distribuidora Comercial Norte SA de CV" minlength="3" maxlength="200" required></div>
+          <div class="campo"><label class="campo__etiqueta">Régimen fiscal <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="regimen_fiscal" value="601 - General de Ley Personas Morales" minlength="3" maxlength="120" required></div>
+          <div class="campo"><label class="campo__etiqueta">Código postal fiscal (5 dígitos) <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input texto-mono" name="codigo_postal" value="64000" minlength="5" maxlength="5" pattern="[0-9]{5}" inputmode="numeric" required></div>
+          <div class="campo"><label class="campo__etiqueta">Uso de CFDI <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="uso_cfdi" value="G01 - Adquisición de mercancías" minlength="3" maxlength="100" required></div>
+          <div class="campo"><label class="campo__etiqueta">Correo de facturación</label><input type="email" class="campo__input" name="correo_facturacion" value="facturacion@dcn.test" maxlength="255"></div>
+        </div>
+        <div class="formulario-acciones">
+          <button type="submit" class="boton boton--primario" data-accion="guardar-datos-fiscales">Guardar perfil fiscal</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo">Desglose fiscal y facturas PDF/XML de pedidos</h2></div>
+      <p class="campo__ayuda" style="margin-bottom:0.75rem;">Las facturas PDF/XML son proporcionadas directamente por cada proveedor. Trimexi.com no timbra CFDI ni conecta con el SAT.</p>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Folio</th><th>Proveedor</th><th class="texto-derecha">Subtotal</th><th class="texto-derecha">IVA (16%)</th><th class="texto-derecha">Total</th><th>Factura</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="texto-mono">TMX-2026-000102</td><td>Textiles Pacífico B2B</td>
+              <td class="texto-derecha">$6,750.00</td><td class="texto-derecha">$1,080.00</td><td class="texto-derecha"><strong>$7,830.00</strong></td>
+              <td class="tabla-comercial__acciones">
+                <button type="button" class="boton boton--borde boton--pequeno" data-accion="descargar-factura-pdf">PDF</button>
+                <button type="button" class="boton boton--borde boton--pequeno" data-accion="descargar-factura-xml">XML</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

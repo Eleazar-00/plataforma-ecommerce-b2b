@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas y Reportes — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/panel-admin.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="panel-admin.html">Admin</a> / <span>Estadísticas</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="admin" data-activo="estadisticas"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Estadísticas y Reportes de la Plataforma</h1>
+        <p class="pagina-cabecera__subtitulo">Indicadores generales de actividad comercial: empresas, productos activos, solicitudes de cotización y pedidos.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <button type="button" class="boton boton--borde" data-accion="exportar-reporte-csv">Exportar resumen CSV</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Empresas registradas</span><span class="kpi-tarjeta__valor">5</span><span class="kpi-tarjeta__detalle">2 proveedores verificados</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Productos activos</span><span class="kpi-tarjeta__valor">3</span><span class="kpi-tarjeta__detalle">En 6 categorías</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Solicitudes de cotización</span><span class="kpi-tarjeta__valor">1</span><span class="kpi-tarjeta__detalle">Con propuestas vigentes</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Volumen operado</span><span class="kpi-tarjeta__valor">$169,302</span><span class="kpi-tarjeta__detalle">MXN (IVA incluido)</span></div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo">Distribución de pedidos por estado</h2></div>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Estado del pedido</th><th class="texto-derecha">Cantidad</th><th class="texto-derecha">Monto acumulado (MXN)</th></tr></thead>
+          <tbody>
+            <tr><td>Pendiente de pago</td><td class="texto-derecha">1</td><td class="texto-derecha">$161,472.00</td></tr>
+            <tr><td>Enviado / En tránsito</td><td class="texto-derecha">1</td><td class="texto-derecha">$7,830.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

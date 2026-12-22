@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguimiento de Envíos — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Seguimiento de envíos</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="seguimiento"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1 id="seg-titulo-folio">Seguimiento de Envío</h1>
+        <p class="pagina-cabecera__subtitulo" id="seg-productos">Cargando productos y datos logísticos del pedido…</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <button type="button" class="boton boton--exito" data-accion="confirmar-recepcion-mercancia">Confirmar recepción conforme</button>
+        <button type="button" class="boton boton--peligro" data-abrir-modal="modal-incidencia">Reportar daño / faltante</button>
+      </div>
+    </div>
+
+    <div class="bloque-panel" id="seg-selector-bloque" style="margin-bottom:1rem;">
+      <div class="campo" style="margin-bottom:0;">
+        <label class="campo__etiqueta" for="seg-selector-pedido">Pedido a consultar</label>
+        <select id="seg-selector-pedido" class="campo__select">
+          <option value="">Cargando tus pedidos…</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Paquetería / Transportista</span><span class="kpi-tarjeta__valor" id="seg-transportista" style="font-size:1.15rem;">—</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Número de guía</span><span class="kpi-tarjeta__valor texto-mono" id="seg-guia" style="font-size:1.1rem;">—</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Fecha estimada</span><span class="kpi-tarjeta__valor" id="seg-fecha-estimada" style="font-size:1.15rem;">—</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Estado actual</span><span class="kpi-tarjeta__valor" id="seg-estado" style="font-size:1.15rem; color:var(--color-info);">—</span></div>
+    </div>
+
+    <div class="bloque-panel">
+      <h2 class="bloque-panel__titulo">Progreso del envío</h2>
+      <div class="stepper" id="seg-stepper" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+        <div class="stepper__paso">1. En preparación</div>
+        <div class="stepper__paso">2. Enviado / En tránsito</div>
+        <div class="stepper__paso">3. Entregado</div>
+        <div class="stepper__paso">4. Recepción confirmada</div>
+      </div>
+      <p class="campo__ayuda" id="seg-destino">Destino: cargando dirección…</p>
+    </div>
+
+    <div class="modal-fondo" id="modal-incidencia" role="dialog" aria-modal="true">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera"><h3>Reportar incidencia o solicitar devolución</h3><button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button></div>
+        <div class="modal-caja__cuerpo">
+          <div class="campo">
+            <label class="campo__etiqueta">Tipo de incidencia <span class="campo__obligatorio">*</span></label>
+            <select class="campo__select" name="tipo_incidencia" required>
+              <option value="danos">Mercancía dañada</option>
+              <option value="faltantes">Unidades faltantes</option>
+              <option value="producto_incorrecto">Producto incorrecto</option>
+              <option value="devolucion">Solicitud de devolución</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta">Descripción y evidencia <span class="campo__obligatorio">*</span></label>
+            <textarea class="campo__textarea" name="motivo_incidencia" minlength="10" maxlength="1000" required placeholder="Detalla el problema detectado al recibir el pedido…"></textarea>
+          </div>
+        </div>
+        <div class="modal-caja__pie">
+          <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+          <button type="button" class="boton boton--peligro" data-accion="registrar-incidencia-devolucion">Enviar reporte a Proveedor y Admin</button>
+        </div>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

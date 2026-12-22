@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Principal del Proveedor — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Panel del proveedor</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="proveedor" data-activo="panel-proveedor"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Panel Principal del Proveedor</h1>
+        <p class="pagina-cabecera__subtitulo">Resumen comercial de productos publicados, solicitudes de cotización por responder y pedidos recibidos.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <span class="estado-pill estado-pill--exito">Verificación: Aprobada</span>
+        <a href="../catalogo/publicar-producto.html" class="boton boton--primario">Publicar nuevo producto</a>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Productos publicados</span><span class="kpi-tarjeta__valor">2</span><span class="kpi-tarjeta__detalle">Activos en catálogo público</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Solicitudes por responder</span><span class="kpi-tarjeta__valor">1</span><span class="kpi-tarjeta__detalle">Categoría Ropa y Textiles</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Pedidos recibidos</span><span class="kpi-tarjeta__valor">2</span><span class="kpi-tarjeta__detalle">1 por conciliar pago · 1 enviado</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Promociones activas</span><span class="kpi-tarjeta__valor">1</span><span class="kpi-tarjeta__detalle">Vigentes con cupón</span></div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera">
+        <h2 class="bloque-panel__titulo">Pedidos recientes por atender</h2>
+        <a href="../cotizaciones-pedidos/pedidos-recibidos.html" class="boton boton--borde boton--pequeno">Ver todos los pedidos</a>
+      </div>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Folio</th><th>Comprador</th><th>Fecha</th><th class="texto-derecha">Importe</th><th>Estado</th><th>Acción</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="texto-mono">TMX-2026-000101</td><td>Distribuidora Norte</td><td>2026-12-05</td>
+              <td class="texto-derecha">$161,472.00 MXN</td><td><span class="estado-pill estado-pill--advertencia">Pendiente de pago</span></td>
+              <td><a href="../pagos/conciliacion-pagos.html" class="boton boton--primario boton--pequeno">Revisar pagos</a></td>
+            </tr>
+            <tr>
+              <td class="texto-mono">TMX-2026-000102</td><td>Distribuidora Norte</td><td>2026-12-01</td>
+              <td class="texto-derecha">$7,830.00 MXN</td><td><span class="estado-pill estado-pill--info">Enviado</span></td>
+              <td><a href="../logistica/gestionar-envio.html" class="boton boton--borde boton--pequeno">Actualizar envío</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moderación de Productos y Publicaciones — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/panel-admin.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="panel-admin.html">Admin</a> / <span>Moderación</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="admin" data-activo="moderar-publicaciones"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Moderación de Productos y Publicaciones</h1>
+        <p class="pagina-cabecera__subtitulo">Aprueba productos pendientes o revisa publicaciones reportadas conforme a las políticas de Trimexi.com.</p>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Producto</th><th>Proveedor</th><th>Categoría</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Laptop Empresarial ProBook 15.6"</td><td>TechDistribuidora MX</td><td>Laptops y Cómputo</td>
+              <td><span class="estado-pill estado-pill--exito">Activo</span></td>
+              <td class="tabla-comercial__acciones">
+                <a href="../catalogo/producto.html?id=60000000-0000-0000-0000-000000000001" class="boton boton--borde boton--pequeno">Inspeccionar</a>
+                <button type="button" class="boton boton--peligro boton--pequeno" data-accion="ocultar-producto-admin">Ocultar / Desactivar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

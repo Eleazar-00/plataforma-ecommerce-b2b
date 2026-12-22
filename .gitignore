@@ -1,0 +1,23 @@
+# Dependencias y compilación
+node_modules/
+dist/
+.vite/
+
+# Variables de entorno y secretos (NUNCA versionar)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Archivos temporales de Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*

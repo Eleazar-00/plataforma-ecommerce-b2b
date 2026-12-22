@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de Productos — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Mi catálogo</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="proveedor" data-activo="mi-catalogo"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Administración de Productos</h1>
+        <p class="pagina-cabecera__subtitulo">Gestiona tu catálogo mayorista, existencias disponibles, MOQ, precios escalonados y estado de publicación.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <a href="publicar-producto.html" class="boton boton--primario">Agregar producto</a>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Producto / SKU</th><th>Categoría</th><th>MOQ</th><th>Stock</th><th class="texto-derecha">Precio base</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Laptop Empresarial ProBook 15.6"</strong><br><span class="campo__ayuda texto-mono">TMX-LP-001</span></td>
+              <td>Laptops y Cómputo</td><td>5</td><td>120 disp. / 10 res.</td>
+              <td class="texto-derecha">$13,800.00</td><td><span class="estado-pill estado-pill--exito">Activo</span></td>
+              <td class="tabla-comercial__acciones">
+                <a href="publicar-producto.html?id=60000000-0000-0000-0000-000000000001" class="boton boton--borde boton--pequeno">Editar</a>
+                <button type="button" class="boton boton--borde boton--pequeno" data-abrir-modal="modal-stock" data-accion="abrir-actualizar-stock">Stock</button>
+                <button type="button" class="boton boton--peligro boton--pequeno" data-accion="desactivar-producto">Baja lógica</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-stock" role="dialog" aria-modal="true">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera"><h3>Actualizar existencias disponibles</h3><button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button></div>
+        <div class="modal-caja__cuerpo">
+          <div class="campo">
+            <label class="campo__etiqueta">Nuevas existencias disponibles (≥ 0) <span class="campo__obligatorio">*</span></label>
+            <input type="number" class="campo__input" id="input-nuevo-stock" min="0" max="2147483647" step="1" value="120" required>
+            <span class="campo__ayuda">Si las existencias caen por debajo del MOQ, la compra directa se bloqueará automáticamente dejando solo cotizaciones.</span>
+          </div>
+        </div>
+        <div class="modal-caja__pie">
+          <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+          <button type="button" class="boton boton--primario" data-accion="guardar-stock-producto">Actualizar inventario</button>
+        </div>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

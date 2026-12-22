@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificación de Proveedores — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+  <link rel="stylesheet" href="../../estilos/panel-admin.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="panel-admin.html">Admin</a> / <span>Verificación de proveedores</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="admin" data-activo="verificar-proveedores"></div>
+        <section class="panel-contenido">
+
+          <div class="pagina-cabecera">
+            <div>
+              <h1>Verificación de Proveedores</h1>
+              <p class="pagina-cabecera__subtitulo">Revisa datos empresariales y documentación comercial adjunta antes de aprobar o rechazar permisos de publicación y cotización.</p>
+            </div>
+          </div>
+
+          <div class="filtros-tabs" id="tabs-verificacion-proveedores" role="tablist" aria-label="Filtrar proveedores por estado">
+            <button type="button" class="filtros-tabs__btn filtros-tabs__btn--activo" data-filtro-verif="pendiente">Pendientes (<span id="cnt-verif-pendiente">0</span>)</button>
+            <button type="button" class="filtros-tabs__btn" data-filtro-verif="verificado">Verificados (<span id="cnt-verif-verificado">0</span>)</button>
+            <button type="button" class="filtros-tabs__btn" data-filtro-verif="rechazado">Rechazados (<span id="cnt-verif-rechazado">0</span>)</button>
+            <button type="button" class="filtros-tabs__btn" data-filtro-verif="todos">Todos (<span id="cnt-verif-todos">0</span>)</button>
+          </div>
+
+          <div class="bloque-panel" id="contenedor-verificacion-proveedores">
+            <div class="alerta">Cargando expedientes de proveedores desde Supabase…</div>
+          </div>
+
+          <div class="modal-fondo" id="modal-rechazar-prov" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-rechazar-prov">
+            <div class="modal-caja">
+              <div class="modal-caja__cabecera">
+                <h3 id="titulo-modal-rechazar-prov">Rechazar verificación de proveedor</h3>
+                <button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button>
+              </div>
+              <div class="modal-caja__cuerpo">
+                <p class="campo__ayuda" id="modal-rechazar-prov-empresa" style="margin-bottom:0.75rem;"></p>
+                <div class="campo">
+                  <label class="campo__etiqueta" for="input-motivo-rechazo-prov">Motivo obligatorio (se notificará a la empresa y quedará en bitácora) <span class="campo__obligatorio">*</span></label>
+                  <textarea id="input-motivo-rechazo-prov" name="motivo_rechazo" class="campo__textarea" rows="4" minlength="5" maxlength="500" placeholder="Ej. Constancia de situación fiscal vencida o comprobante de domicilio ilegible…" required></textarea>
+                </div>
+              </div>
+              <div class="modal-caja__pie">
+                <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+                <button type="button" class="boton boton--peligro" id="btn-confirmar-rechazo-prov" data-accion="confirmar-rechazo-proveedor-modal">Confirmar rechazo</button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

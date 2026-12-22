@@ -1,0 +1,24 @@
+{
+  "name": "trimexi-b2b",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Trimexi.com — Plataforma web B2B de comercio electrónico al mayoreo con Vite, HTML5/CSS3/JS puro, Supabase y Docker.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:status": "supabase status",
+    "supabase:reset": "supabase db reset",
+    "supabase:push": "supabase db push",
+    "keys:generate": "node scripts/generar-llaves-firma.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparación de Cotizaciones — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Comparar cotizaciones</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="comparar-cotizaciones"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Comparación de Cotizaciones Recibidas</h1>
+        <p class="pagina-cabecera__subtitulo">Evalúa precio ofertado, costo de envío, plazo de entrega y vigencia. Al aceptar se congelan las condiciones y se genera el pedido formal con firma criptográfica.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <a href="mis-solicitudes.html" class="boton boton--borde">Mis solicitudes</a>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera">
+        <h2 class="bloque-panel__titulo">Solicitud: Camiseta Empresarial 100% Algodón (200 piezas · Monterrey, NL)</h2>
+        <span class="estado-pill estado-pill--info">Con propuestas</span>
+      </div>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead>
+            <tr><th>Proveedor</th><th class="texto-derecha">Precio unitario</th><th class="texto-derecha">Costo de envío</th><th>Plazo de entrega</th><th>Vigencia</th><th>Estado</th><th>Decisión</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Textiles Pacífico B2B</strong><br><span class="campo__ayuda">Culiacán, Sinaloa · Verificado</span></td>
+              <td class="texto-derecha">$65.00 MXN</td>
+              <td class="texto-derecha">$850.00 MXN</td>
+              <td>7 días hábiles tras pago</td>
+              <td>2026-12-17</td>
+              <td><span class="estado-pill estado-pill--exito">Vigente</span></td>
+              <td class="tabla-comercial__acciones">
+                <button type="button" class="boton boton--exito boton--pequeno" data-abrir-modal="modal-aceptar-cotizacion" data-accion="preparar-aceptacion-cotizacion">Aceptar propuesta</button>
+                <button type="button" class="boton boton--peligro boton--pequeno" data-accion="rechazar-cotizacion">Rechazar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-aceptar-cotizacion" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-aceptar">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera">
+          <h3 id="titulo-modal-aceptar">Confirmar aceptación de cotización</h3>
+          <button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button>
+        </div>
+        <div class="modal-caja__cuerpo">
+          <p style="margin-bottom:0.85rem;">Al aceptar esta propuesta vigente se generará un pedido formal independiente con reserva de inventario y se emitirá la evidencia criptográfica interna (SHA-256 + ECDSA P-256).</p>
+          <div class="campo">
+            <label class="campo__etiqueta" for="modal-dir-cot">Dirección de entrega <span class="campo__obligatorio">*</span></label>
+            <select id="modal-dir-cot" name="id_direccion_entrega" class="campo__select" required>
+              <option value="40000000-0000-0000-0000-000000000001">Bodega Central Monterrey (Av. Constitución 1450, CP 64000)</option>
+              <option value="40000000-0000-0000-0000-000000000002">Sucursal Saltillo (Blvd. V. Carranza 2400, CP 25280)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-caja__pie">
+          <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+          <button type="button" class="boton boton--primario" data-accion="confirmar-aceptacion-cotizacion">Aceptar y generar pedido</button>
+        </div>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script src="../../scripts/cotizaciones.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

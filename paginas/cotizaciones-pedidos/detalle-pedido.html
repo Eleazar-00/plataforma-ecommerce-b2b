@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Pedido — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="mis-pedidos.html">Pedidos</a> / <span>Detalle</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="mis-pedidos"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Pedido <span class="texto-mono">TMX-2026-000101</span></h1>
+        <p class="pagina-cabecera__subtitulo">Proveedor: TechDistribuidora MX · Origen: Compra directa · Fecha: 2026-12-05</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <span class="estado-pill estado-pill--advertencia">Pendiente de pago</span>
+        <button type="button" class="boton boton--peligro boton--pequeno" data-abrir-modal="modal-cancelar-pedido">Cancelar pedido</button>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <h2 class="bloque-panel__titulo">Ciclo de vida del pedido</h2>
+      <div class="stepper">
+        <div class="stepper__paso stepper__paso--actual">1. Pendiente de pago</div>
+        <div class="stepper__paso">2. Pagado</div>
+        <div class="stepper__paso">3. En preparación</div>
+        <div class="stepper__paso">4. Enviado</div>
+        <div class="stepper__paso">5. Entregado</div>
+        <div class="stepper__paso">6. Cerrado</div>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo">Productos adquiridos (precios congelados)</h2></div>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Producto</th><th>Variante</th><th>Cantidad</th><th class="texto-derecha">Precio unitario</th><th class="texto-derecha">Subtotal</th></tr></thead>
+          <tbody>
+            <tr><td>Laptop Empresarial ProBook 15.6"</td><td>16GB RAM / 512GB SSD</td><td>10</td><td class="texto-derecha">$13,800.00</td><td class="texto-derecha">$138,000.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera">
+        <h2 class="bloque-panel__titulo">Evidencia criptográfica de integridad (Sección 9)</h2>
+        <button type="button" class="boton boton--secundario boton--pequeno" data-accion="verificar-firma-transaccion">Verificar integridad SHA-256 / ECDSA</button>
+      </div>
+      <p class="campo__ayuda">Algoritmo: <code>ECDSA-P256-SHA256</code> · Clave pública: <code>trimexi-ecdsa-p256-v1</code> · Mecanismo interno de integridad académica/comercial (no equivale a e.firma del SAT).</p>
+    </div>
+
+    <div class="modal-fondo" id="modal-cancelar-pedido" role="dialog" aria-modal="true">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera"><h3>Cancelar pedido antes de envío</h3><button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button></div>
+        <div class="modal-caja__cuerpo">
+          <p style="margin-bottom:0.75rem;">Solo se permite cancelación unilateral antes de que el pedido pase a estado <strong>Enviado</strong>. El inventario reservado se liberará automáticamente.</p>
+          <div class="campo">
+            <label class="campo__etiqueta" for="motivo-cancelacion">Motivo obligatorio <span class="campo__obligatorio">*</span></label>
+            <textarea id="motivo-cancelacion" name="motivo_cancelacion" class="campo__textarea" minlength="5" maxlength="500" required placeholder="Describe el motivo de la cancelación…"></textarea>
+          </div>
+        </div>
+        <div class="modal-caja__pie">
+          <button type="button" class="boton boton--borde" data-cerrar-modal>Cerrar</button>
+          <button type="button" class="boton boton--peligro" data-accion="ejecutar-cancelacion-pedido">Confirmar cancelación</button>
+        </div>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

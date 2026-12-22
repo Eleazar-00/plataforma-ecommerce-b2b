@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Producto — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/catalogo.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="../busqueda/resultados-busqueda.html">Catálogo</a> / <span>Detalle del producto</span></nav>
+      
+    <div class="bloque-panel" style="margin:1rem 0 2rem;">
+      <div class="grid-dos-columnas">
+        <div>
+          <div class="galeria-producto">
+            <div class="galeria-producto__principal">
+              <img id="galeria-producto-principal" src="../../imagenes/productos/placeholder-producto.svg" alt="Imagen del producto">
+            </div>
+            <div class="galeria-producto__miniaturas" id="galeria-producto-miniaturas"></div>
+          </div>
+          <div style="margin-top:1rem;" class="alerta" id="detalle-proveedor-caja">
+            <strong>Proveedor verificado:</strong>
+            <span id="detalle-proveedor-info">Cargando datos del proveedor…</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="estado-pill estado-pill--exito" id="detalle-producto-stock">Cargando disponibilidad…</span>
+          <h1 id="detalle-producto-nombre" style="margin:0.5rem 0;">Cargando producto…</h1>
+          <p id="detalle-producto-descripcion" style="color:var(--color-texto-secundario); margin-bottom:1rem; white-space:pre-line;">
+            Obteniendo descripción técnica desde la base de datos…
+          </p>
+
+          <h2 class="bloque-panel__titulo" style="margin-bottom:0.5rem;">Tabla de precios escalonados por volumen</h2>
+          <div class="tabla-envoltura" style="margin-bottom:1rem;">
+            <table class="tabla-comercial">
+              <thead>
+                <tr><th>Tramo de volumen</th><th class="texto-derecha">Precio unitario</th><th>Observación comercial</th></tr>
+              </thead>
+              <tbody id="tabla-precios-volumen">
+                <tr><td colspan="3">Cargando precios por volumen…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <form id="form-compra-producto" class="formulario-grid" data-accion="agregar-al-carrito">
+            <div class="campo">
+              <label class="campo__etiqueta" for="select-variante">Variante / SKU</label>
+              <select id="select-variante" class="campo__select" name="variante">
+                <option value="">Estándar / Única presentación</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="input-cantidad" id="label-cantidad">Cantidad</label>
+              <input type="number" id="input-cantidad" class="campo__input" name="cantidad" min="1" max="2147483647" step="1" value="1" required>
+            </div>
+            <div class="campo campo--completo" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem;">
+              <button type="submit" class="boton boton--primario" data-accion="agregar-al-carrito">Agregar al carrito mayorista</button>
+              <a id="btn-solicitar-cotizacion-prod" href="../cotizaciones-pedidos/solicitar-cotizacion.html" class="boton boton--secundario" data-accion="solicitar-cotizacion-producto">Solicitar cotización formal</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

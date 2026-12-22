@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagos y Pasarela Segura — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Pagos y pasarela</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="pagos"></div>
+        <section class="panel-contenido">
+
+          <div class="pagina-cabecera">
+            <div>
+              <h1>Pago de Pedidos B2B (Pasarela Segura + Transferencia / Depósito)</h1>
+              <p class="pagina-cabecera__subtitulo">Paga en línea mediante Mercado Pago con tokenización PCI-DSS, 3D Secure 2 y validación criptográfica de Webhooks, o registra tu transferencia SPEI / depósito bancario.</p>
+            </div>
+          </div>
+
+          <div id="banner-retorno-pasarela" style="display:none;margin-bottom:1rem;"></div>
+
+          <div class="bloque-panel">
+            <div class="bloque-panel__cabecera">
+              <h2 class="bloque-panel__titulo">1. Seleccionar pedido y método de pago</h2>
+              <span class="estado-pill estado-pill--exito">HTTPS/TLS · PCI-DSS · HMAC-SHA256</span>
+            </div>
+
+            <form id="form-registrar-pago" data-accion="registrar-comprobante-pago">
+              <div class="formulario-grid formulario-grid--3" style="margin-bottom:0.85rem;">
+                <div class="campo">
+                  <label class="campo__etiqueta" for="pago-pedido">Pedido pendiente de pago <span class="campo__obligatorio">*</span></label>
+                  <select id="pago-pedido" name="id_pedido" class="campo__select" required>
+                    <option value="">Cargando pedidos pendientes…</option>
+                  </select>
+                </div>
+
+                <div class="campo">
+                  <label class="campo__etiqueta" for="pago-monto">Importe verificado (MXN) <span class="campo__obligatorio">*</span></label>
+                  <input id="pago-monto" name="monto" type="number" step="0.01" min="0.01" max="999999999999.99" class="campo__input" readonly required>
+                  <span class="campo__ayuda">Congelado en servidor.</span>
+                </div>
+
+                <div class="campo">
+                  <label class="campo__etiqueta" for="pago-metodo-sat">Método fiscal SAT (CFDI 4.0) <span class="campo__obligatorio">*</span></label>
+                  <select id="pago-metodo-sat" name="metodo_pago_sat" class="campo__select" required>
+                    <option value="PUE">PUE — Una sola exhibición</option>
+                    <option value="PPD">PPD — Parcialidades o diferido (Comp. 2.0)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Resumen comercial del pedido, aceptación comercial y validación de contrato/firma demostrativa -->
+              <div class="paso-pago-caja" id="panel-aceptacion-comercial-y-contrato" style="margin-top:0; margin-bottom:0.85rem;">
+                <div class="bloque-panel__cabecera" style="margin-bottom:0.5rem;">
+                  <h3 class="bloque-panel__titulo">2. Condiciones Comerciales del Pedido y Contrato</h3>
+                  <span class="estado-pill estado-pill--advertencia" id="badge-gate-contrato">Pendiente de revisión</span>
+                </div>
+                <div id="pago-resumen-comercial" class="campo__ayuda" style="margin-bottom:0.6rem;">
+                  Selecciona un pedido pendiente para revisar productos, cantidades, precios unitarios, impuestos, envío y condiciones comerciales.
+                </div>
+                <div id="caja-gate-contrato-firma" class="alerta" style="margin-bottom:0.65rem; font-size:0.85rem;">
+                  Evaluando si el importe del pedido requiere contrato PDF y firma electrónica demostrativa…
+                </div>
+                <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                  <label style="display:flex; gap:0.5rem; align-items:flex-start; font-size:0.86rem; cursor:pointer;">
+                    <input type="checkbox" id="pago-acepta-comercial" style="margin-top:0.2rem;">
+                    <span>
+                      Confirmo que he revisado los productos, cantidades, precios, importe total y condiciones comerciales de este pedido, y acepto el contrato de compraventa correspondiente.
+                      (<a href="../legal/contrato-firma.html" id="link-pago-ver-contrato" target="_blank" rel="noopener">Abrir / descargar contrato</a> ·
+                      <a href="../legal/terminos-condiciones.html" target="_blank" rel="noopener">Ver términos generales</a>)
+                    </span>
+                  </label>
+                  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <button type="button" class="boton boton--secundario boton--pequeno" id="btn-registrar-aceptacion-comercial">Registrar aceptación comercial de este pedido</button>
+                    <a href="../legal/contrato-firma.html" id="btn-ir-firmar-contrato" class="boton boton--primario boton--pequeno" style="display:none;">Ir a firmar contrato demostrativo →</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="campo" style="margin-bottom:0.85rem;">
+                <label class="campo__etiqueta">Selecciona el método de pago <span class="campo__obligatorio">*</span></label>
+                <input type="hidden" id="pago-metodo" name="metodo_pago" value="pasarela_externa">
+                <div class="selector-metodos-pago" id="lista-metodos-pago" role="radiogroup" aria-label="Métodos de pago">
+                  <label class="metodo-check-item">
+                    <input type="checkbox" class="pago-metodo-check" value="pasarela_externa" checked>
+                    <div>
+                      <strong>Pasarela de Pago (Tarjeta + 3DS2)</strong>
+                      <p class="campo__ayuda">Captura tokenizada, OTP de 6 dígitos, reto 3D Secure 2 y CFDI SAT.</p>
+                    </div>
+                  </label>
+                  <label class="metodo-check-item">
+                    <input type="checkbox" class="pago-metodo-check" value="transferencia">
+                    <div>
+                      <strong>Transferencia Bancaria (SPEI)</strong>
+                      <p class="campo__ayuda">Muestra cuenta CLABE, clave de rastreo y carga de comprobante.</p>
+                    </div>
+                  </label>
+                  <label class="metodo-check-item">
+                    <input type="checkbox" class="pago-metodo-check" value="deposito">
+                    <div>
+                      <strong>Depósito Bancario Directo</strong>
+                      <p class="campo__ayuda">Registro de ficha o comprobante de depósito para conciliación.</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Bloque Pasarela Tokenizada + OTP + 3DS2 + Simulación SAT -->
+              <div id="seccion-pasarela-mp" style="margin-top:0.65rem;">
+                <div class="alerta" style="padding:0.55rem 0.85rem; font-size:0.82rem; margin-bottom:0.65rem;">
+                  <strong>Flujo seguro PCI-DSS + OTP Comercial + 3D Secure 2:</strong> La tarjeta se tokeniza en memoria (sin guardar PAN ni CVV). El código OTP autoriza la compra comercial y <strong>no equivale a la e.firma del SAT</strong>.
+                </div>
+
+                <div class="pasarela-pasos-grid">
+                  <!-- Paso 1: Datos de tarjeta -->
+                  <div class="paso-pago-caja" id="bloque-datos-tarjeta">
+                    <div>
+                      <div class="bloque-panel__cabecera" style="margin-bottom:0.6rem;">
+                        <h3 class="bloque-panel__titulo">Paso 1. Datos de tarjeta</h3>
+                        <span class="estado-pill estado-pill--info" id="badge-tarjeta-estado">Pendiente</span>
+                      </div>
+                      <div class="formulario-grid" style="gap:0.65rem;">
+                        <div class="campo">
+                          <label class="campo__etiqueta" for="tarjeta-tipo">Tipo <span class="campo__obligatorio">*</span></label>
+                          <select id="tarjeta-tipo" class="campo__select">
+                            <option value="credito">Crédito (SAT 04)</option>
+                            <option value="debito">Débito (SAT 28)</option>
+                          </select>
+                        </div>
+                        <div class="campo">
+                          <label class="campo__etiqueta" for="tarjeta-titular">Titular <span class="campo__obligatorio">*</span></label>
+                          <input id="tarjeta-titular" type="text" class="campo__input" minlength="3" maxlength="100" placeholder="Nombre en tarjeta" autocomplete="off">
+                        </div>
+                        <div class="campo campo--completo">
+                          <label class="campo__etiqueta" for="tarjeta-numero">Número de tarjeta <span class="campo__obligatorio">*</span></label>
+                          <input id="tarjeta-numero" type="text" class="campo__input texto-mono" minlength="13" maxlength="23" inputmode="numeric" placeholder="4111 1111 1111 1111" autocomplete="off">
+                          <span class="campo__ayuda" id="tarjeta-marca-ayuda">Solo se conservan marca y últimos 4 dígitos. Tarjetas sandbox válidas (Luhn): <code>4111 1111 1111 1111</code>, <code>4242 4242 4242 4242</code> o <code>5500 0000 0000 0004</code>.</span>
+                        </div>
+                        <div class="campo">
+                          <label class="campo__etiqueta" for="tarjeta-exp">Expira (MM/AA) <span class="campo__obligatorio">*</span></label>
+                          <input id="tarjeta-exp" type="text" class="campo__input texto-mono" minlength="5" maxlength="5" inputmode="numeric" placeholder="08/29" autocomplete="off">
+                        </div>
+                        <div class="campo">
+                          <label class="campo__etiqueta" for="tarjeta-cvv">CVV / CVC <span class="campo__obligatorio">*</span></label>
+                          <input id="tarjeta-cvv" type="password" class="campo__input texto-mono" minlength="3" maxlength="4" inputmode="numeric" placeholder="•••" autocomplete="off">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="formulario-acciones" style="margin-top:0.75rem; flex-direction:column; gap:0.45rem;">
+                      <button type="button" class="boton boton--borde boton--pequeno" id="btn-rellenar-tarjeta-demo" style="width:100%;">Usar tarjeta sandbox de prueba (Luhn válida)</button>
+                      <button type="button" class="boton boton--secundario" id="btn-tokenizar-tarjeta" style="width:100%;">1. Validar tarjeta y habilitar OTP →</button>
+                    </div>
+                  </div>
+
+                  <!-- Paso 2: Autorización Comercial OTP + Firma Electrónica Comercial Interna -->
+                  <div class="paso-pago-caja paso-pago-caja--bloqueado" id="bloque-autorizacion-otp">
+                    <div>
+                      <div class="bloque-panel__cabecera" style="margin-bottom:0.6rem;">
+                        <h3 class="bloque-panel__titulo">Paso 2. OTP y Firma Interna</h3>
+                        <span class="estado-pill estado-pill--advertencia" id="badge-otp-estado">Bloqueado</span>
+                      </div>
+                      <p class="campo__ayuda" style="margin-bottom:0.55rem;">
+                        6 dígitos · 10 min · 1 uso · máx. 5 intentos · hash SHA-256 vinculado al importe exacto.
+                      </p>
+                      <div class="formulario-grid" style="gap:0.65rem;">
+                        <div class="campo">
+                          <label class="campo__etiqueta" for="otp-canal">Canal OTP <span class="campo__obligatorio">*</span></label>
+                          <select id="otp-canal" class="campo__select">
+                            <option value="correo">Correo registrado</option>
+                            <option value="telefono">Teléfono (SMS sim.)</option>
+                          </select>
+                        </div>
+                        <div class="campo" style="justify-content:flex-end;">
+                          <button type="button" class="boton boton--borde" id="btn-solicitar-otp">Enviar OTP (6 díg.)</button>
+                          <span class="campo__ayuda" id="otp-cooldown-txt"></span>
+                        </div>
+                      </div>
+
+                      <div id="otp-aviso-envio" class="alerta alerta--advertencia" style="display:none; margin:0.55rem 0; padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+
+                      <div class="formulario-grid" style="gap:0.65rem; margin-top:0.45rem;">
+                        <div class="campo">
+                          <label class="campo__etiqueta" for="pago-otp-codigo">Código OTP <span class="campo__obligatorio">*</span></label>
+                          <input id="pago-otp-codigo" type="text" class="campo__input texto-mono" minlength="6" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="000000" autocomplete="one-time-code">
+                        </div>
+                        <div class="campo">
+                          <label class="campo__etiqueta" for="pago-firma-comercial">Firma comercial interna <span class="campo__obligatorio">*</span></label>
+                          <input id="pago-firma-comercial" type="text" class="campo__input" minlength="3" maxlength="160" placeholder="Nombre quien autoriza">
+                        </div>
+                        <div class="campo campo--completo">
+                          <label style="display:flex; gap:0.45rem; align-items:flex-start; font-size:0.8rem; line-height:1.3;">
+                            <input type="checkbox" id="pago-acepta-firma" style="margin-top:0.15rem;">
+                            <span>Autorizo el pedido por el importe exacto (SHA-256 + ECDSA P-256 interno; no equivale a e.firma SAT).</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="formulario-acciones" style="margin-top:0.75rem;">
+                      <button type="button" class="boton boton--secundario" id="btn-verificar-otp" style="width:100%;">2. Verificar OTP y autorizar →</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Paso 3: Procesamiento 3D Secure 2 + Simulación SAT -->
+                <div class="paso-pago-caja paso-pago-caja--bloqueado" id="bloque-confirmacion-3ds" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+                  <div style="flex:1 1 320px;">
+                    <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+                      <h3 class="bloque-panel__titulo" style="margin:0;">Paso 3. Pasarela Bancaria (3D Secure 2) y Timbrado Simulado SAT (CFDI 4.0)</h3>
+                      <span class="estado-pill estado-pill--neutro" id="badge-3ds-estado">En espera de autorización</span>
+                    </div>
+                    <p class="campo__ayuda" style="margin:0;">Ejecuta la validación bancaria 3D Secure 2 y la simulación académica distribuida con PAC/SAT.</p>
+                  </div>
+                  <button type="button" class="boton boton--primario" id="btn-pagar-pasarela" data-accion="iniciar-pago-pasarela" disabled>3. Procesar pago seguro (3DS2 + CFDI SAT)</button>
+                </div>
+
+                <!-- Resultado de Simulación Distribuida SAT -->
+                <div id="panel-resultado-cfdi-sat" class="paso-pago-caja" style="display:none; border-color:var(--color-exito);"></div>
+              </div>
+
+              <!-- Bloque Transferencia / Depósito Manual -->
+              <div id="seccion-pago-manual" style="display:none;margin-top:0.75rem;">
+                <div class="formulario-grid" style="align-items:stretch;">
+                  <div class="paso-pago-caja" id="datos-bancarios-proveedor" style="margin-top:0;">
+                    <div class="bloque-panel__cabecera" style="margin-bottom:0.6rem;">
+                      <h3 class="bloque-panel__titulo">Datos bancarios del proveedor</h3>
+                      <span class="estado-pill estado-pill--info">Conciliación B2B</span>
+                    </div>
+                    <div class="formulario-grid" style="gap:0.65rem;">
+                      <div>
+                        <p class="campo__ayuda">Beneficiario</p>
+                        <strong id="banco-beneficiario">Selecciona un pedido pendiente</strong>
+                      </div>
+                      <div>
+                        <p class="campo__ayuda">Banco</p>
+                        <strong id="banco-nombre">BBVA México (Empresarial)</strong>
+                      </div>
+                      <div>
+                        <p class="campo__ayuda">CLABE interbancaria</p>
+                        <strong class="texto-mono" id="banco-clabe">012 180 00123456789 0</strong>
+                      </div>
+                      <div>
+                        <p class="campo__ayuda">Concepto sugerido</p>
+                        <strong class="texto-mono" id="banco-concepto">Folio del pedido seleccionado</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="paso-pago-caja" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                      <div class="bloque-panel__cabecera" style="margin-bottom:0.6rem;">
+                        <h3 class="bloque-panel__titulo">Comprobante de transferencia / depósito</h3>
+                        <span class="estado-pill estado-pill--neutro">Bucket privado</span>
+                      </div>
+                      <div class="campo" style="margin-bottom:0.65rem;">
+                        <label class="campo__etiqueta" for="pago-ref">Referencia / clave de rastreo <span class="campo__obligatorio">*</span></label>
+                        <input id="pago-ref" name="referencia" type="text" class="campo__input texto-mono" minlength="4" maxlength="120" placeholder="Ej. SPEI-20261207-00161472">
+                      </div>
+                      <div class="campo" style="margin-bottom:0;">
+                        <label class="campo__etiqueta">Archivo (PDF, JPG, PNG o WEBP, máx. 10 MB) <span class="campo__obligatorio">*</span></label>
+                        <div class="zona-archivo" style="padding:0.65rem;">
+                          <input type="file" id="pago-archivo" name="comprobante" accept=".pdf,.jpg,.jpeg,.png,.webp" style="margin-top:0;">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="formulario-acciones" style="margin-top:0.75rem;">
+                      <button type="submit" class="boton boton--primario" data-accion="registrar-comprobante-pago" style="width:100%;">Enviar comprobante a conciliación</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <!-- Modal Reto Bancario 3D Secure 2 (EMVCo Simulado) -->
+            <div class="modal-fondo" id="modal-3ds-challenge" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-3ds">
+              <div class="modal-caja">
+                <div class="modal-caja__cabecera">
+                  <h3 id="titulo-modal-3ds">Autenticación Bancaria 3D Secure 2 (EMVCo)</h3>
+                  <button type="button" class="boton boton--borde boton--pequeno" id="btn-cancelar-3ds">✕</button>
+                </div>
+                <div class="modal-caja__cuerpo">
+                  <div class="alerta" style="margin-bottom:0.85rem;">
+                    <strong>Verificación del banco emisor:</strong> Esta autenticación bancaria es independiente del código comercial de Trimexi.com.
+                  </div>
+                  <p id="texto-3ds-detalle" style="margin-bottom:0.75rem;"></p>
+                  <div class="campo">
+                    <label class="campo__etiqueta" for="input-3ds-clave">Código dinámico de tu app bancaria (demo: usa <code>123456</code>) *</label>
+                    <input id="input-3ds-clave" type="text" class="campo__input texto-mono" minlength="6" maxlength="6" inputmode="numeric" value="123456" placeholder="6 dígitos">
+                  </div>
+                </div>
+                <div class="modal-caja__pie">
+                  <button type="button" class="boton boton--borde" id="btn-rechazar-3ds">Simular rechazo bancario</button>
+                  <button type="button" class="boton boton--exito" id="btn-aprobar-3ds">Autenticar 3D Secure 2 y confirmar pago</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras Mayorista — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+  <link rel="stylesheet" href="../../estilos/carrito.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Carrito de compras</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="carrito"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Carrito de Compras Mayorista</h1>
+        <p class="pagina-cabecera__subtitulo">Los artículos se agrupan por proveedor. Confirmar cada bloque genera un pedido independiente con precios escalonados e IVA (16%).</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <a href="../busqueda/resultados-busqueda.html" class="boton boton--borde">Seguir explorando</a>
+      </div>
+    </div>
+
+    <div class="carrito-bloques" id="contenedor-bloques-carrito">
+      <div class="alerta">Cargando tu carrito mayorista desde Supabase…</div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script src="../../scripts/carrito.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

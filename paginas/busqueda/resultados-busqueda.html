@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Productos B2B — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/catalogo.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Catálogo de productos</span></nav>
+      
+    <div class="pagina-cabecera" style="margin-top:1rem;">
+      <div>
+        <h1>Catálogo de Productos al Mayoreo</h1>
+        <p class="pagina-cabecera__subtitulo">Compara precios por volumen, cantidades mínimas de compra (MOQ) y proveedores verificados en México.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <label for="orden-catalogo" class="campo__etiqueta">Ordenar por:</label>
+        <select id="orden-catalogo" class="campo__select" style="width:auto;" data-accion="ordenar-catalogo">
+          <option value="relevancia">Relevancia</option>
+          <option value="menor_precio">Menor precio unitario</option>
+          <option value="mayor_precio">Mayor precio unitario</option>
+          <option value="popularidad">Popularidad</option>
+        </select>
+        <a href="../cotizaciones-pedidos/solicitar-cotizacion.html" class="boton boton--primario">Publicar Solicitud de Cotización</a>
+      </div>
+    </div>
+
+    <div class="grid-catalogo-layout">
+      <aside class="bloque-panel" aria-label="Filtros B2B">
+        <div class="bloque-panel__cabecera">
+          <h2 class="bloque-panel__titulo">Filtros B2B</h2>
+          <button type="button" class="boton boton--borde boton--pequeno" data-accion="limpiar-filtros">Limpiar</button>
+        </div>
+        <form id="form-filtros-b2b" data-accion="aplicar-filtros-b2b">
+          <div class="campo">
+            <label class="campo__etiqueta" for="filtro-categoria">Categoría</label>
+            <select id="filtro-categoria" class="campo__select" name="categoria">
+              <option value="">Todas</option>
+              <option value="electronica">Electrónica</option>
+              <option value="ropa-textiles">Ropa y Textiles</option>
+              <option value="papeleria-oficina">Papelería y Oficina</option>
+              <option value="salud-belleza">Salud y Belleza</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta">Rango de precio unitario (MXN)</label>
+            <div class="formulario-grid">
+              <input type="number" class="campo__input" name="precio_min" placeholder="Mín $" min="0" max="9999999999.99" step="0.01">
+              <input type="number" class="campo__input" name="precio_max" placeholder="Máx $" min="0" max="9999999999.99" step="0.01">
+            </div>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="filtro-moq">Cantidad mínima máxima (MOQ ≤)</label>
+            <input type="number" id="filtro-moq" class="campo__input" name="moq_max" placeholder="Ej. 50 piezas" min="1" max="2147483647" step="1">
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="filtro-ubicacion">Ubicación del proveedor</label>
+            <select id="filtro-ubicacion" class="campo__select" name="estado">
+              <option value="">Toda la República</option>
+              <option value="Nuevo León">Nuevo León</option>
+              <option value="Sinaloa">Sinaloa</option>
+              <option value="Jalisco">Jalisco</option>
+              <option value="CDMX">Ciudad de México</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="filtro-proveedor">Empresa proveedora</label>
+            <input type="text" id="filtro-proveedor" class="campo__input" name="proveedor" maxlength="160" placeholder="Nombre comercial">
+          </div>
+          <div class="campo">
+            <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem;">
+              <input type="checkbox" name="solo_disponibles" checked> Solo con inventario disponible
+            </label>
+          </div>
+          <button type="submit" class="boton boton--primario" style="width:100%;" data-accion="aplicar-filtros-b2b">Aplicar filtros</button>
+        </form>
+      </aside>
+
+      <section>
+        <div class="productos-grid" id="grid-resultados-catalogo">
+          <div class="alerta alerta--info">Cargando productos del catálogo…</div>
+        </div>
+      </section>
+    </div>
+    
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

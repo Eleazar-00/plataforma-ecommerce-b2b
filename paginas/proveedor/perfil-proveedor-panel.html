@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil Empresarial del Proveedor — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Perfil del proveedor</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="proveedor" data-activo="perfil-proveedor-panel"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Perfil Empresarial del Proveedor</h1>
+        <p class="pagina-cabecera__subtitulo">Actualiza tu información comercial pública y consulta tu estado de verificación administrativa y documentación entregada.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <span class="estado-pill estado-pill--exito">Estado: Verificado</span>
+        <a href="../catalogo/perfil-proveedor.html" class="boton boton--borde">Ver perfil público</a>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <form id="form-perfil-proveedor" data-accion="guardar-perfil-proveedor">
+        <div class="formulario-grid">
+          <div class="campo"><label class="campo__etiqueta">Razón social <span class="campo__obligatorio">*</span></label><input type="text" name="razon_social" class="campo__input" value="Tecnología y Cómputo Industrial SA de CV" minlength="3" maxlength="200" required></div>
+          <div class="campo"><label class="campo__etiqueta">Nombre comercial <span class="campo__obligatorio">*</span></label><input type="text" name="nombre_comercial" class="campo__input" value="TechDistribuidora MX" minlength="2" maxlength="160" required></div>
+          <div class="campo"><label class="campo__etiqueta">RFC <span class="campo__obligatorio">*</span></label><input type="text" name="rfc" class="campo__input texto-mono" value="TCI190512B02" minlength="12" maxlength="13" pattern="[A-Za-zÑñ&]{3,4}[0-9]{6}[A-Za-z0-9]{3}" required></div>
+          <div class="campo"><label class="campo__etiqueta">Teléfono comercial (10 dígitos) <span class="campo__obligatorio">*</span></label><input type="tel" name="telefono" class="campo__input" value="8180002002" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="10 dígitos"></div>
+          <div class="campo"><label class="campo__etiqueta">Ciudad <span class="campo__obligatorio">*</span></label><input type="text" name="ciudad" class="campo__input" value="Monterrey" minlength="2" maxlength="100" required></div>
+          <div class="campo"><label class="campo__etiqueta">Estado <span class="campo__obligatorio">*</span></label><input type="text" name="estado" class="campo__input" value="Nuevo León" minlength="2" maxlength="100" required></div>
+          <div class="campo campo--completo"><label class="campo__etiqueta">Dirección operativa <span class="campo__obligatorio">*</span></label><input type="text" name="direccion" class="campo__input" value="Blvd. Díaz Ordaz 320, Parque Industrial" minlength="5" maxlength="500" required></div>
+          <div class="campo campo--completo"><label class="campo__etiqueta">Descripción comercial</label><textarea name="descripcion" class="campo__textarea" maxlength="1000">Mayorista certificado de equipo de cómputo y electrónica empresarial con entregas a todo México.</textarea></div>
+        </div>
+        <div class="formulario-acciones">
+          <button type="submit" class="boton boton--primario" data-accion="guardar-perfil-proveedor">Actualizar perfil comercial</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo">Documentación comercial de verificación</h2></div>
+      <p class="campo__ayuda">Resguardada en el bucket privado <code>documentos-verificacion</code>.</p>
+      <ul style="margin-top:0.5rem; display:flex; flex-direction:column; gap:0.4rem;">
+        <li>Constancia de situación fiscal (PDF) — <span class="estado-pill estado-pill--exito">Aprobada</span></li>
+        <li>Comprobante de domicilio comercial (PDF) — <span class="estado-pill estado-pill--exito">Aprobada</span></li>
+      </ul>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

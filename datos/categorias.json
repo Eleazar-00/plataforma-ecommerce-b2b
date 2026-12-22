@@ -1,0 +1,30 @@
+[
+  {
+    "id": "CAT-001",
+    "nombre": "Electrónica",
+    "slug": "electronica",
+    "icono": "💻",
+    "descripcion": "Computadoras, celulares, componentes electrónicos, accesorios tecnológicos."
+  },
+  {
+    "id": "CAT-002",
+    "nombre": "Ropa y Textiles",
+    "slug": "ropa-textiles",
+    "icono": "👕",
+    "descripcion": "Ropa al mayoreo, telas, uniformes, accesorios de vestir."
+  },
+  {
+    "id": "CAT-006",
+    "nombre": "Salud y Belleza",
+    "slug": "salud-belleza",
+    "icono": "💊",
+    "descripcion": "Farmacéuticos, cosméticos, productos de higiene personal."
+  },
+  {
+    "id": "CAT-007",
+    "nombre": "Papelería y Oficina",
+    "slug": "papeleria-oficina",
+    "icono": "📎",
+    "descripcion": "Artículos de oficina, papelería, mobiliario de oficina."
+  }
+]

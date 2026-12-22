@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrato Digital y Firma Electrónica Demostrativa — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+  <link rel="stylesheet" href="../../estilos/carrito.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación">
+        <a href="../../index.html">Inicio</a> /
+        <a href="../cotizaciones-pedidos/mis-pedidos.html">Pedidos</a> /
+        <span>Contrato y Firma Demostrativa</span>
+      </nav>
+
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="mis-pedidos"></div>
+
+        <section class="panel-contenido">
+          <div class="alerta alerta--advertencia" style="margin-bottom:1rem;">
+            <strong>SIMULACIÓN ACADÉMICA DE FIRMA ELECTRÓNICA — NO CONECTADA AL SAT.</strong><br>
+            Este módulo utiliza exclusivamente identidad JSON de prueba y criptografía <code>ECDSA P-256 + SHA-256</code> mediante Web Crypto. No solicita, acepta ni almacena archivos <code>.cer</code>, <code>.key</code> o contraseñas reales de e.firma del SAT.
+          </div>
+
+          <div class="pagina-cabecera">
+            <div>
+              <h1 id="ctr-titulo">Firma Electrónica del Contrato</h1>
+              <p class="pagina-cabecera__subtitulo" id="ctr-subtitulo">Selecciona un pedido para revisar el contrato PDF congelado, generar o verificar firmas demostrativas y descargar su constancia.</p>
+            </div>
+            <div class="pagina-cabecera__acciones">
+              <span class="estado-pill estado-pill--info" id="ctr-estado-badge">Cargando…</span>
+            </div>
+          </div>
+
+          <div class="bloque-panel" style="margin-bottom:1rem;">
+            <div class="formulario-grid">
+              <div class="campo">
+                <label class="campo__etiqueta" for="ctr-selector-pedido">Pedido a gestionar <span class="campo__obligatorio">*</span></label>
+                <select id="ctr-selector-pedido" class="campo__select">
+                  <option value="">Cargando pedidos…</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta">Política comercial de firma</label>
+                <div class="alerta" id="ctr-politica-aviso" style="margin:0; padding:0.65rem 0.85rem; font-size:0.86rem;">
+                  Evaluando importe contra la política comercial configurada en la plataforma…
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Encabezado y Resumen Contractual -->
+          <div class="bloque-panel" id="ctr-panel-documento" style="margin-bottom:1rem;">
+            <div class="bloque-panel__cabecera">
+              <h2 class="bloque-panel__titulo">1. Documento Contractual Congelado (PDF)</h2>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="boton boton--secundario boton--pequeno" id="btn-generar-contrato">Generar / Congelar contrato PDF</button>
+                <button type="button" class="boton boton--borde boton--pequeno" id="btn-descargar-contrato-pdf" disabled>Descargar Contrato PDF</button>
+                <button type="button" class="boton boton--borde boton--pequeno" id="btn-descargar-constancia-pdf" disabled>Descargar Constancia PDF</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" style="margin-bottom:1rem;">
+              <div class="kpi-tarjeta">
+                <span class="kpi-tarjeta__etiqueta">Folio del contrato</span>
+                <span class="kpi-tarjeta__valor texto-mono" id="ctr-folio" style="font-size:1rem;">—</span>
+              </div>
+              <div class="kpi-tarjeta">
+                <span class="kpi-tarjeta__etiqueta">Número de pedido</span>
+                <span class="kpi-tarjeta__valor texto-mono" id="ctr-pedido-folio" style="font-size:1rem;">—</span>
+              </div>
+              <div class="kpi-tarjeta">
+                <span class="kpi-tarjeta__etiqueta">Importe total</span>
+                <span class="kpi-tarjeta__valor" id="ctr-total" style="font-size:1rem;">—</span>
+              </div>
+              <div class="kpi-tarjeta">
+                <span class="kpi-tarjeta__etiqueta">Versión / Hash SHA-256</span>
+                <span class="kpi-tarjeta__valor texto-mono" id="ctr-hash" style="font-size:0.78rem; word-break:break-all;">—</span>
+              </div>
+            </div>
+
+            <div class="formulario-grid" style="margin-bottom:0.85rem;">
+              <div class="paso-pago-caja" style="margin-top:0;">
+                <strong>Empresa compradora</strong>
+                <p id="ctr-comprador-detalle" class="campo__ayuda" style="margin-top:0.25rem;">—</p>
+              </div>
+              <div class="paso-pago-caja" style="margin-top:0;">
+                <strong>Empresa vendedora</strong>
+                <p id="ctr-vendedor-detalle" class="campo__ayuda" style="margin-top:0.25rem;">—</p>
+              </div>
+            </div>
+
+            <div id="ctr-resumen-productos" style="margin-bottom:0.85rem;"></div>
+
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="boton boton--borde boton--pequeno" id="btn-verificar-integridad" disabled>Verificar integridad y firmas (Web Crypto)</button>
+                <button type="button" class="boton boton--peligro boton--pequeno" id="btn-rechazar-contrato" disabled>Rechazar / Cancelar contrato</button>
+              </div>
+              <a href="../pagos/registrar-pago.html" id="ctr-btn-ir-pago" class="boton boton--primario boton--pequeno" style="display:none;">Continuar a Pagos →</a>
+            </div>
+          </div>
+
+          <!-- Módulo de Firma Electrónica Demostrativa -->
+          <div class="bloque-panel" id="ctr-panel-firma" style="margin-bottom:1rem;">
+            <div class="bloque-panel__cabecera">
+              <h2 class="bloque-panel__titulo">2. Identidad y Firma Electrónica Demostrativa (Detached Signature)</h2>
+              <span class="estado-pill estado-pill--advertencia">Solo JSON de demostración (rechaza .cer/.key reales)</span>
+            </div>
+
+            <div class="formulario-grid" style="margin-bottom:1rem;">
+              <!-- Certificado digital demostrativo -->
+              <div class="paso-pago-caja" style="margin-top:0;">
+                <div class="bloque-panel__cabecera" style="margin-bottom:0.4rem;">
+                  <strong>Certificado digital demostrativo (<code>certificado-demo.json</code>)</strong>
+                  <span class="estado-pill estado-pill--info">Certificado de prueba</span>
+                </div>
+                <div id="demo-cert-detalle" class="campo__ayuda" style="margin-bottom:0.5rem;">Generando identidad de prueba…</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="boton boton--borde boton--pequeno" id="btn-regenerar-identidad-demo">Regenerar JSON demo</button>
+                  <button type="button" class="boton boton--borde boton--pequeno" id="btn-descargar-cert-demo">Descargar certificado-demo.json</button>
+                </div>
+                <div class="campo" style="margin-top:0.65rem; margin-bottom:0;">
+                  <label class="campo__etiqueta" for="input-cert-demo-archivo">Cargar certificado de prueba (.json únicamente)</label>
+                  <input id="input-cert-demo-archivo" type="file" accept=".json">
+                </div>
+              </div>
+
+              <!-- Llave privada demostrativa -->
+              <div class="paso-pago-caja" style="margin-top:0;">
+                <div class="bloque-panel__cabecera" style="margin-bottom:0.4rem;">
+                  <strong>Llave privada demostrativa (<code>llave-demo.enc.json</code>)</strong>
+                  <span class="estado-pill estado-pill--neutro">Solo en memoria Web Crypto</span>
+                </div>
+                <p id="demo-llave-detalle" class="campo__ayuda" style="margin-bottom:0.5rem;">
+                  Llave criptográfica de prueba (ECDSA P-256) generada exclusivamente para esta simulación. La clave privada nunca se exporta ni almacena.
+                </p>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button type="button" class="boton boton--borde boton--pequeno" id="btn-descargar-llave-demo">Descargar llave-demo.enc.json</button>
+                </div>
+                <div class="campo" style="margin-top:0.65rem; margin-bottom:0;">
+                  <label class="campo__etiqueta" for="input-llave-demo-archivo">Validar archivo de llave demo (.json únicamente)</label>
+                  <input id="input-llave-demo-archivo" type="file" accept=".json">
+                </div>
+              </div>
+            </div>
+
+            <div class="formulario-grid">
+              <div class="campo">
+                <label class="campo__etiqueta" for="ctr-rol-firmante">Rol del firmante en este contrato <span class="campo__obligatorio">*</span></label>
+                <select id="ctr-rol-firmante" class="campo__select">
+                  <option value="comprador">Empresa Compradora</option>
+                  <option value="vendedor">Empresa Vendedora</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta" for="ctr-clave-demo">Contraseña de demostración <span class="campo__obligatorio">*</span></label>
+                <input id="ctr-clave-demo" type="password" class="campo__input" minlength="4" maxlength="40" placeholder="Introduce la clave de demostración para continuar" autocomplete="off">
+                <span class="campo__ayuda">Introduce la clave de demostración para continuar (ej. <code>demo1234</code>). No uses tu contraseña real de e.firma del SAT; nunca se guarda.</span>
+              </div>
+            </div>
+
+            <div class="formulario-acciones">
+              <button type="button" class="boton boton--primario" id="btn-firmar-contrato-demo">Firmar bytes exactos del PDF (ECDSA P-256 + SHA-256)</button>
+            </div>
+          </div>
+
+          <!-- Evidencia digital e historial -->
+          <div class="bloque-panel">
+            <div class="bloque-panel__cabecera">
+              <h2 class="bloque-panel__titulo">3. Evidencia Digital Verificada e Historial Contractual</h2>
+            </div>
+            <div id="ctr-verificacion-resultado" style="display:none; margin-bottom:0.85rem;"></div>
+            <div class="tabla-envoltura" style="margin-bottom:1rem;">
+              <table class="tabla-comercial">
+                <thead>
+                  <tr><th>Parte</th><th>Firmante / RFC</th><th>Certificado Demo</th><th>Huella PDF</th><th>Fecha registro</th><th>Verificación</th></tr>
+                </thead>
+                <tbody id="ctr-tbody-firmas">
+                  <tr><td colspan="6">Sin firmas registradas sobre esta versión.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:0.98rem; margin-bottom:0.5rem;">Versiones e historial de eventos del contrato</h3>
+            <div class="tabla-envoltura">
+              <table class="tabla-comercial">
+                <thead>
+                  <tr><th>Versión / Evento</th><th>Estado</th><th>Descripción / Huella SHA-256</th><th>Fecha</th></tr>
+                </thead>
+                <tbody id="ctr-tbody-historial">
+                  <tr><td colspan="4">Sin eventos registrados todavía.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Solicitudes de Cotización — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Mis solicitudes</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="mis-solicitudes"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Mis Solicitudes de Cotización</h1>
+        <p class="pagina-cabecera__subtitulo">Seguimiento de tus requerimientos publicados y propuestas recibidas.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <a href="solicitar-cotizacion.html" class="boton boton--primario">Nueva solicitud</a>
+      </div>
+    </div>
+    <div class="bloque-panel">
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Producto solicitado</th><th>Cantidad</th><th>Destino</th><th>Fecha deseada</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Camiseta Empresarial 100% Algodón con bordado</td>
+              <td>200 piezas</td>
+              <td>Monterrey, NL (64000)</td>
+              <td>2026-12-25</td>
+              <td><span class="estado-pill estado-pill--info">Con propuestas (1)</span></td>
+              <td><a href="comparar-cotizaciones.html" class="boton boton--primario boton--pequeno">Comparar propuestas</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

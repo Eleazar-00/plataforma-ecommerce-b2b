@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Términos y Condiciones — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Términos y condiciones</span></nav>
+
+      <article class="documento-legal">
+        <div class="bloque-panel__cabecera" style="margin-bottom:0.75rem;">
+          <div>
+            <h1 id="term-publico-titulo" style="margin-bottom:0.25rem;">Términos y Condiciones de Uso — Trimexi.com</h1>
+            <p class="documento-legal__meta" id="term-publico-meta" style="margin-bottom:0; padding-bottom:0; border-bottom:none;">
+              Cargando versión vigente…
+            </p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+            <span class="estado-pill estado-pill--exito" id="term-publico-estado">Vigente</span>
+            <button type="button" class="boton boton--secundario boton--pequeno" id="btn-descargar-terminos-pdf">Descargar PDF</button>
+          </div>
+        </div>
+
+        <div class="formulario-grid" style="margin:0.85rem 0; padding:0.75rem; border:1px solid var(--color-borde); border-radius:var(--radio-borde);">
+          <div class="campo" style="margin-bottom:0;">
+            <label class="campo__etiqueta" for="term-selector-version">Consultar versión del documento</label>
+            <select id="term-selector-version" class="campo__select">
+              <option value="">Cargando versiones…</option>
+            </select>
+          </div>
+          <div class="campo" style="margin-bottom:0;">
+            <span class="campo__etiqueta">Huella digital SHA-256 y cambios</span>
+            <span class="campo__ayuda texto-mono" id="term-publico-hash" style="word-break:break-all;">—</span>
+            <span class="campo__ayuda" id="term-publico-cambios">—</span>
+          </div>
+        </div>
+
+        <div class="alerta" style="margin-bottom:1rem;">
+          <strong>Nota legal diferenciada:</strong> Este documento regula las reglas generales de uso de la plataforma y es independiente del <a href="aviso-privacidad.html">Aviso de Privacidad</a> y de los contratos específicos de compraventa por pedido (<a href="contrato-firma.html">Módulo de Contratos y Firma Demostrativa</a>).
+        </div>
+
+        <div id="term-publico-contenido" style="white-space:pre-line; line-height:1.7;">
+          <p>Cargando contenido oficial de los Términos y Condiciones…</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

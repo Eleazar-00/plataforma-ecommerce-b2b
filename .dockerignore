@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.gitignore
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+supabase/.temp
+supabase/.branches
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Principal del Administrador — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/panel-admin.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Administración</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="admin" data-activo="panel-admin"></div>
+        <section class="panel-contenido">
+          
+    <div class="admin-banner">
+      <div>
+        <h1>Panel de Administración — Trimexi.com</h1>
+        <p>Entorno privado exclusivo para supervisión operativa, verificación de proveedores, moderación y bitácora inmutable (M10).</p>
+      </div>
+      <a href="bitacora-auditoria.html" class="boton boton--primario">Ver bitácora de auditoría</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Empresas registradas</span><span class="kpi-tarjeta__valor">5</span><span class="kpi-tarjeta__detalle">Compradoras, proveedoras y rol dual</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Proveedores pendientes</span><span class="kpi-tarjeta__valor" style="color:var(--color-primario);">1</span><span class="kpi-tarjeta__detalle"><a href="verificar-proveedores.html">Revisar expediente</a></span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Productos publicados</span><span class="kpi-tarjeta__valor">3</span><span class="kpi-tarjeta__detalle">Activos en catálogo público</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Pedidos realizados</span><span class="kpi-tarjeta__valor">2</span><span class="kpi-tarjeta__detalle">Supervisión comercial activa</span></div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo">Accesos rápidos de control administrativo</h2></div>
+      <div class="grid-dos-columnas">
+        <div class="expediente-verificacion">
+          <strong>Verificación de proveedores</strong>
+          <p class="campo__ayuda">1 empresa pendiente: Papelería Express (Guadalajara, Jalisco).</p>
+          <a href="verificar-proveedores.html" class="boton boton--primario boton--pequeno" style="margin-top:0.5rem;">Ir a verificaciones</a>
+        </div>
+        <div class="expediente-verificacion">
+          <strong>Moderación y operaciones</strong>
+          <p class="campo__ayuda">Supervisa publicaciones reportadas, pedidos, pagos e incidencias.</p>
+          <a href="supervision-operaciones.html" class="boton boton--secundario boton--pequeno" style="margin-top:0.5rem;">Supervisar operaciones</a>
+        </div>
+        <div class="expediente-verificacion">
+          <strong>Términos, contratos y firma demo</strong>
+          <p class="campo__ayuda">Publica nuevas versiones de términos, configura el umbral contractual y revisa aceptaciones.</p>
+          <a href="gestionar-terminos.html" class="boton boton--primario boton--pequeno" style="margin-top:0.5rem;">Gestionar términos y política</a>
+        </div>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro y Edición de Productos — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="mi-catalogo.html">Mi catálogo</a> / <span>Publicar producto</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="proveedor" data-activo="publicar-producto"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Registrar o Editar Producto Mayorista</h1>
+        <p class="pagina-cabecera__subtitulo">Define ficha técnica, variantes, inventario, cantidad mínima de compra y tabla de precios por volumen sin traslapes.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <a href="mi-catalogo.html" class="boton boton--borde">Volver a mi catálogo</a>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <form id="form-producto-mayorista" data-accion="guardar-producto-mayorista">
+        <div class="formulario-seccion">
+          <h2 class="formulario-seccion__titulo">1. Información general</h2>
+          <div class="formulario-grid">
+            <div class="campo campo--completo"><label class="campo__etiqueta">Nombre comercial del producto <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="nombre" minlength="3" maxlength="200" required placeholder="Ej. Laptop Empresarial 15.6&quot;"></div>
+            <div class="campo">
+              <label class="campo__etiqueta">Categoría <span class="campo__obligatorio">*</span></label>
+              <select class="campo__select" name="id_categoria" required>
+                <option value="50000000-0000-0000-0000-000000000002">Electrónica / Laptops y Cómputo</option>
+                <option value="50000000-0000-0000-0000-000000000004">Ropa y Textiles / Playeras y Uniformes</option>
+                <option value="50000000-0000-0000-0000-000000000005">Papelería y Oficina</option>
+                <option value="50000000-0000-0000-0000-000000000006">Salud y Belleza</option>
+              </select>
+            </div>
+            <div class="campo"><label class="campo__etiqueta">SKU / Palabras clave</label><input type="text" class="campo__input" name="palabras_clave" maxlength="300" placeholder="Ej. laptop, oficina, mayoreo"></div>
+            <div class="campo"><label class="campo__etiqueta">Cantidad mínima de compra (MOQ ≥ 1) <span class="campo__obligatorio">*</span></label><input type="number" class="campo__input" name="cantidad_minima" min="1" max="2147483647" step="1" value="10" required></div>
+            <div class="campo"><label class="campo__etiqueta">Inventario disponible inicial (≥ 0) <span class="campo__obligatorio">*</span></label><input type="number" class="campo__input" name="existencias_disponibles" min="0" max="2147483647" step="1" value="100" required></div>
+            <div class="campo campo--completo"><label class="campo__etiqueta">Descripción técnica detallada <span class="campo__obligatorio">*</span></label><textarea class="campo__textarea" name="descripcion" minlength="10" maxlength="5000" required placeholder="Especificaciones técnicas, materiales, empaque y garantía…"></textarea></div>
+            <div class="campo campo--completo">
+              <label class="campo__etiqueta" for="prod-variantes">Variantes / SKU (separa cada opción con coma <code>,</code>)</label>
+              <input id="prod-variantes" type="text" class="campo__input" name="variantes" maxlength="500" placeholder="Ej. Negro, Blanco, Azul  o  Negro/M:NEG-M, Blanco/G:BLA-G">
+              <div class="alerta" style="margin-top:0.45rem;">
+                <strong>¿Cómo agregar múltiples variantes?</strong>
+                <ul style="margin:0.35rem 0 0; padding-left:1.25rem; list-style:disc;">
+                  <li>Separa cada opción usando <strong>coma (<code>,</code>)</strong>, punto y coma (<code>;</code>) o <code>|</code>. <em>No uses <code>/</code> para separar variantes entre sí</em>; la diagonal <code>/</code> sirve para combinar atributos dentro de una sola variante (ej. <code>Negro/M</code>).</li>
+                  <li><strong>Ejemplo simple:</strong> <code>Negro, Blanco, Rojo</code></li>
+                  <li><strong>Ejemplo con SKU personalizado</strong> (usa dos puntos <code>:</code>): <code>Negro:NEG-01, Blanco:BLA-01</code></li>
+                </ul>
+              </div>
+              <div style="margin-top:0.5rem;">
+                <span class="campo__ayuda">Vista previa de cómo se verá en el combo box de la ficha:</span>
+                <select id="preview-variantes-select" class="campo__select" style="margin-top:0.25rem;">
+                  <option value="">Estándar / Única presentación</option>
+                </select>
+              </div>
+            </div>
+            <div class="campo campo--completo">
+              <label class="campo__etiqueta">Fotografías del producto (JPG, PNG, WebP)</label>
+              <div class="zona-archivo">
+                <p>Se almacenarán en el bucket público <code>productos-imagenes</code>.</p>
+                <input type="file" name="imagenes" accept="image/jpeg,image/png,image/webp" multiple>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formulario-seccion">
+          <div class="bloque-panel__cabecera" style="border:none; padding:0;">
+            <h2 class="formulario-seccion__titulo" style="margin:0;">2. Tabla de precios escalonados por volumen</h2>
+            <button type="button" id="btn-agregar-tramo" class="boton boton--borde boton--pequeno" data-accion="agregar-tramo-volumen">+ Agregar tramo</button>
+          </div>
+          <p class="campo__ayuda" style="margin-bottom:0.75rem;">El primer tramo debe coincidir con la cantidad mínima de compra (MOQ) y los rangos no deben traslaparse.</p>
+          <div class="tabla-envoltura">
+            <table class="tabla-comercial">
+              <thead><tr><th>Cantidad mínima</th><th>Cantidad máxima</th><th>Precio unitario (MXN)</th><th>Observación</th><th>Acción</th></tr></thead>
+              <tbody id="tbody-tramos-volumen">
+                <tr>
+                  <td><input type="number" class="campo__input" min="1" max="2147483647" step="1" value="10" required></td>
+                  <td><input type="number" class="campo__input" min="1" max="2147483647" step="1" value="49"></td>
+                  <td><input type="number" class="campo__input" step="0.01" min="0.01" max="9999999999.99" value="100.00" required></td>
+                  <td><input type="text" class="campo__input" maxlength="180" value="Precio base de mayoreo"></td>
+                  <td><span class="campo__ayuda">Tramo base</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formulario-acciones">
+          <a href="mi-catalogo.html" class="boton boton--borde">Cancelar</a>
+          <button type="submit" class="boton boton--primario" data-accion="guardar-producto-mayorista">Guardar producto (Pendiente de aprobación)</button>
+        </div>
+      </form>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

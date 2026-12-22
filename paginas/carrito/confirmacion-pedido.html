@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmación de Pedido — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+  <link rel="stylesheet" href="../../estilos/carrito.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="carrito.html">Carrito</a> / <span>Confirmación de pedido</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="carrito"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Confirmación de Pedido</h1>
+        <p class="pagina-cabecera__subtitulo">Revisa productos, dirección de entrega, datos fiscales y totales antes de formalizar el pedido.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <a href="carrito.html" class="boton boton--borde">Volver al carrito</a>
+      </div>
+    </div>
+
+    <div class="grid-dos-columnas">
+      <div class="bloque-panel">
+        <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo">1. Dirección de entrega y datos fiscales</h2></div>
+        <form id="form-confirmacion-pedido" data-accion="confirmar-pedido-directo">
+          <div class="campo">
+            <label class="campo__etiqueta" for="conf-direccion">Seleccionar dirección de entrega (M8) <span class="campo__obligatorio">*</span></label>
+            <select id="conf-direccion" name="id_direccion_entrega" class="campo__select" required>
+              <option value="">Cargando direcciones de entrega…</option>
+            </select>
+            <button type="button" id="btn-mostrar-nueva-direccion" class="boton boton--borde boton--pequeno" style="margin-top:0.5rem; align-self:flex-start;">+ Agregar nueva dirección de entrega</button>
+          </div>
+
+          <div id="bloque-nueva-direccion" style="display:none; padding:0.85rem; border:1px solid var(--color-borde); border-radius:var(--radio-borde); margin-bottom:1rem;">
+            <strong style="display:block; margin-bottom:0.5rem;">Nueva dirección de entrega</strong>
+            <div class="formulario-grid">
+              <div class="campo"><label class="campo__etiqueta">Alias *</label><input type="text" id="dir-alias" class="campo__input" maxlength="80" placeholder="Ej. Bodega Principal"></div>
+              <div class="campo"><label class="campo__etiqueta">Destinatario *</label><input type="text" id="dir-destinatario" class="campo__input" maxlength="160" placeholder="Nombre quien recibe"></div>
+              <div class="campo"><label class="campo__etiqueta">Teléfono (10 dígitos) *</label><input type="tel" id="dir-telefono" class="campo__input" maxlength="10" inputmode="numeric" placeholder="8180001001"></div>
+              <div class="campo"><label class="campo__etiqueta">Código Postal (5 dígitos) *</label><input type="text" id="dir-cp" class="campo__input texto-mono" maxlength="5" inputmode="numeric" placeholder="64000"></div>
+              <div class="campo"><label class="campo__etiqueta">Calle y número *</label><input type="text" id="dir-calle" class="campo__input" maxlength="220" placeholder="Av. Constitución 1450"></div>
+              <div class="campo"><label class="campo__etiqueta">Colonia *</label><input type="text" id="dir-colonia" class="campo__input" maxlength="140" placeholder="Centro"></div>
+              <div class="campo"><label class="campo__etiqueta">Ciudad *</label><input type="text" id="dir-ciudad" class="campo__input" maxlength="100" placeholder="Monterrey"></div>
+              <div class="campo"><label class="campo__etiqueta">Estado *</label><input type="text" id="dir-estado" class="campo__input" maxlength="100" placeholder="Nuevo León"></div>
+            </div>
+            <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+              <button type="button" id="btn-guardar-nueva-direccion" class="boton boton--primario boton--pequeno">Guardar dirección</button>
+              <button type="button" id="btn-cancelar-nueva-direccion" class="boton boton--borde boton--pequeno">Cancelar</button>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="conf-cupon">Código de cupón (opcional)</label>
+            <input id="conf-cupon" name="codigo_cupon" type="text" class="campo__input texto-mono" maxlength="60" placeholder="Ej. TECH10B2B">
+          </div>
+
+          <div class="alerta" id="conf-datos-fiscales-box" style="margin-bottom:1rem;">
+            <strong>Datos fiscales congelados al confirmar (M9):</strong><br>
+            Cargando perfil fiscal de tu empresa…
+          </div>
+          <div class="alerta alerta--advertencia" style="margin-bottom:1rem;">
+            Al confirmar, el sistema revalidará existencias en tiempo real, reservará inventario por 72 horas y registrará una firma criptográfica interna de integridad (SHA-256 + ECDSA P-256). Revisa antes los <a href="../legal/terminos-condiciones.html" target="_blank" rel="noopener">Términos y Condiciones</a>; en la siguiente etapa revisarás las condiciones comerciales particulares y, si aplica según el importe, el contrato de compraventa con firma demostrativa.
+          </div>
+          <button type="submit" id="btn-confirmar-pedido-formal" class="boton boton--primario" style="width:100%;" data-accion="confirmar-pedido-directo">Confirmar pedido formal</button>
+        </form>
+      </div>
+
+      <div class="bloque-panel">
+        <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo" id="conf-titulo-proveedor">2. Resumen financiero</h2></div>
+        <div class="tabla-envoltura" style="margin-bottom:1rem;">
+          <table class="tabla-comercial">
+            <thead><tr><th>Producto</th><th>Cant.</th><th class="texto-derecha">Unitario</th><th class="texto-derecha">Subtotal</th></tr></thead>
+            <tbody id="conf-tabla-productos">
+              <tr><td colspan="4">Cargando productos seleccionados…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resumen-financiero">
+          <div class="resumen-financiero__fila"><span>Subtotal</span><span id="conf-subtotal">$0.00</span></div>
+          <div class="resumen-financiero__fila"><span>Descuento</span><span id="conf-descuento">-$0.00</span></div>
+          <div class="resumen-financiero__fila"><span>Envío acordado</span><span id="conf-envio">$0.00</span></div>
+          <div class="resumen-financiero__fila"><span>IVA (16%)</span><span id="conf-iva">$0.00</span></div>
+          <div class="resumen-financiero__fila resumen-financiero__total"><span>Total a pagar</span><span id="conf-total">$0.00 MXN</span></div>
+        </div>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

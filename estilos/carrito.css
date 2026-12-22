@@ -1,0 +1,136 @@
+/* ============================================================================
+   CARRITO.CSS — Carrito mayorista agrupado por proveedor (M5) y Confirmación
+   ============================================================================ */
+
+.carrito-bloques {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-lg);
+}
+
+.bloque-proveedor {
+  background: var(--color-fondo-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde-lg);
+  overflow: hidden;
+}
+
+.bloque-proveedor__cabecera {
+  background: #FAFAFA;
+  padding: var(--espaciado-md) var(--espaciado-lg);
+  border-bottom: 1px solid var(--color-borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--espaciado-sm);
+}
+
+.bloque-proveedor__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--espaciado-lg);
+  padding: var(--espaciado-lg);
+}
+
+.carrito-item {
+  display: grid;
+  grid-template-columns: 24px 76px minmax(0, 1fr) auto;
+  gap: var(--espaciado-md);
+  padding: var(--espaciado-md) 0;
+  border-bottom: 1px solid var(--color-borde);
+  align-items: center;
+}
+
+.carrito-item__check {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primario);
+  cursor: pointer;
+}
+
+.carrito-item:first-child {
+  padding-top: 0;
+}
+
+.carrito-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.carrito-item__miniatura {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radio-borde);
+  background: #F0F0F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border: 1px solid var(--color-borde);
+}
+
+.carrito-item__controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.carrito-item__cantidad {
+  width: 92px;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  text-align: center;
+}
+
+.resumen-financiero {
+  background: #FAFAFA;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: var(--espaciado-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.resumen-financiero__fila {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--color-texto);
+}
+
+.resumen-financiero__total {
+  border-top: 1px solid var(--color-borde);
+  padding-top: 0.65rem;
+  margin-top: 0.25rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-primario-hover);
+}
+
+.cupon-grupo {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.35rem 0;
+}
+
+.cupon-grupo .campo__input {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .bloque-proveedor__cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .carrito-item {
+    grid-template-columns: 1fr;
+  }
+}

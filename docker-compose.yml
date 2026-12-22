@@ -1,0 +1,53 @@
+# ==============================================================================
+# Trimexi.com — Docker Compose (Modalidad Local y Modalidad Alojada)
+# ==============================================================================
+# Modalidad Local (con Supabase CLI):
+#   1. supabase start
+#   2. Configura .env.local con VITE_SUPABASE_URL=http://127.0.0.1:54321
+#   3. docker compose up --build
+#
+# Modalidad Alojada (con Supabase Cloud):
+#   1. Configura .env.local con tu URL y Publishable Key de Supabase Cloud
+#   2. docker compose up --build
+#
+# Nota: Una instancia alojada de Supabase es un servicio externo administrado
+# y NO se ejecuta dentro de este contenedor Docker.
+# ==============================================================================
+
+services:
+  trimexi-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: trimexi-web-dev
+    ports:
+      - "5173:5173"
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - .:/app
+      - trimexi_node_modules:/app/node_modules
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  trimexi-web-prod:
+    profiles: ["prod"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:-}
+    container_name: trimexi-web-prod
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  trimexi_node_modules:

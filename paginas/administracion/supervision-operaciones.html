@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervisión de Operaciones e Incidencias — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/panel-admin.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="panel-admin.html">Admin</a> / <span>Operaciones e incidencias</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="admin" data-activo="supervision-operaciones"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Supervisión de Operaciones e Incidencias</h1>
+        <p class="pagina-cabecera__subtitulo">Consulta global de pedidos, pagos, promociones activas y atención de disputas o devoluciones (Proceso 9).</p>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo">Pedidos y estado financiero</h2></div>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Folio</th><th>Comprador</th><th>Proveedor</th><th class="texto-derecha">Total</th><th>Estado</th><th>Acción</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="texto-mono">TMX-2026-000101</td><td>Distribuidora Norte</td><td>TechDistribuidora MX</td>
+              <td class="texto-derecha">$161,472.00</td><td><span class="estado-pill estado-pill--advertencia">Pendiente de pago</span></td>
+              <td><a href="../cotizaciones-pedidos/detalle-pedido.html?folio=TMX-2026-000101" class="boton boton--borde boton--pequeno">Auditar</a></td>
+            </tr>
+            <tr>
+              <td class="texto-mono">TMX-2026-000102</td><td>Distribuidora Norte</td><td>Textiles Pacífico B2B</td>
+              <td class="texto-derecha">$7,830.00</td><td><span class="estado-pill estado-pill--info">Enviado</span></td>
+              <td><a href="../cotizaciones-pedidos/detalle-pedido.html?folio=TMX-2026-000102" class="boton boton--borde boton--pequeno">Auditar</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera"><h2 class="bloque-panel__titulo">Incidencias y solicitudes de devolución</h2></div>
+      <p class="campo__ayuda">No hay incidencias abiertas en este momento. Cuando un comprador reporte daños o faltantes tras la entrega aparecerán aquí para resolución y posible reembolso.</p>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

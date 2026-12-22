@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Usuarios y Empresas — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+  <link rel="stylesheet" href="../../estilos/panel-admin.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="panel-admin.html">Admin</a> / <span>Usuarios y empresas</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="admin" data-activo="gestion-usuarios"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Gestión de Usuarios y Empresas</h1>
+        <p class="pagina-cabecera__subtitulo">Consulta, edita o suspende cuentas empresariales. Toda acción restrictiva exige motivo obligatorio registrado en bitácora.</p>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="barra-filtros">
+        <input type="search" class="campo__input" maxlength="120" placeholder="Buscar por nombre, correo o RFC…">
+        <select class="campo__select"><option value="">Todos los roles</option><option value="comprador">Comprador</option><option value="proveedor">Proveedor</option><option value="admin">Administrador</option></select>
+      </div>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Usuario / Correo</th><th>Empresa / RFC</th><th>Roles</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Juan Pérez Martínez<br><span class="campo__ayuda">comprador@trimexi.test</span></td>
+              <td>Distribuidora Norte<br><span class="texto-mono">DCN200101A01</span></td>
+              <td>Comprador</td><td><span class="estado-pill estado-pill--exito">Activo</span></td>
+              <td><button type="button" class="boton boton--peligro boton--pequeno" data-abrir-modal="modal-suspender-cuenta">Suspender</button></td>
+            </tr>
+            <tr>
+              <td>Carlos Rodríguez Silva<br><span class="campo__ayuda">dual@trimexi.test</span></td>
+              <td>Textiles Pacífico B2B<br><span class="texto-mono">TUP180320C03</span></td>
+              <td>Comprador + Proveedor</td><td><span class="estado-pill estado-pill--exito">Activo</span></td>
+              <td><button type="button" class="boton boton--peligro boton--pequeno" data-abrir-modal="modal-suspender-cuenta">Suspender</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-suspender-cuenta" role="dialog" aria-modal="true">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera"><h3>Suspender cuenta (registro en bitácora)</h3><button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button></div>
+        <div class="modal-caja__cuerpo">
+          <div class="campo">
+            <label class="campo__etiqueta" for="input-motivo-suspension">Motivo obligatorio para Bitacora_Admin <span class="campo__obligatorio">*</span></label>
+            <textarea id="input-motivo-suspension" name="motivo_suspension" class="campo__textarea" minlength="5" maxlength="500" required placeholder="Indica la causa de suspensión o bloqueo…"></textarea>
+          </div>
+        </div>
+        <div class="modal-caja__pie">
+          <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+          <button type="button" class="boton boton--peligro" data-accion="suspender-usuario-admin">Confirmar suspensión</button>
+        </div>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

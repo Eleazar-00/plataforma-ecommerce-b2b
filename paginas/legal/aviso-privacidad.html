@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviso de Privacidad — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Aviso de privacidad</span></nav>
+
+      <article class="documento-legal">
+        <h1>Aviso de Privacidad Integral — Trimexi.com</h1>
+        <p class="documento-legal__meta">Conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) de México.</p>
+
+        <h2>1. Identidad del responsable</h2>
+        <p><strong>Trimexi.com</strong> (en adelante, el "Responsable"), plataforma mexicana de comercio electrónico B2B al mayoreo, es responsable del tratamiento, resguardo y protección de los datos personales y empresariales recabados a través de este sitio web.</p>
+
+        <h2>2. Datos que recopilamos</h2>
+        <ul>
+          <li><strong>Identificación y contacto:</strong> nombre del representante, correo electrónico corporativo y teléfono.</li>
+          <li><strong>Datos empresariales y fiscales:</strong> razón social, nombre comercial, RFC, régimen fiscal, código postal fiscal, uso de CFDI y domicilios de entrega.</li>
+          <li><strong>Documentación comercial:</strong> constancia de situación fiscal, comprobante de domicilio (para verificación de proveedores), comprobantes de transferencia SPEI y facturas CFDI (PDF/XML).</li>
+          <li><strong>Operaciones de pago (cumplimiento PCI-DSS):</strong> Trimexi.com <strong>NO recopila ni almacena</strong> números completos de tarjeta bancaria (PAN), códigos de seguridad CVV/CVC, contraseñas bancarias ni archivos de <code>e.firma</code> (<code>.cer</code>/<code>.key</code>) del SAT de los compradores. Solo se conservan referencias no sensibles de la transacción (identificador externo, marca y últimos 4 dígitos autorizados por la pasarela).</li>
+        </ul>
+
+        <h2>3. Finalidades del tratamiento</h2>
+        <ul>
+          <li><strong>Finalidades primarias (necesarias):</strong> autenticar usuarios, verificar proveedores, gestionar cotizaciones, procesar y validar pagos, coordinar envíos, emitir o vincular comprobantes fiscales CFDI, atender incidencias y mantener bitácoras de seguridad y auditoría.</li>
+          <li><strong>Finalidades secundarias (opcionales):</strong> enviar avisos sobre promociones mayoristas y cupones activos únicamente cuando el usuario haya activado expresamente la casilla <em>Acepto promociones</em> en su perfil.</li>
+        </ul>
+
+        <h2>4. Almacenamiento y medidas de seguridad</h2>
+        <p>Toda la transmisión de información se realiza mediante canales cifrados <strong>HTTPS/TLS</strong>. Los registros se almacenan en bases de datos protegidas con políticas de seguridad a nivel de fila (<strong>Row Level Security — RLS</strong>) para garantizar que cada empresa consulte únicamente sus propias operaciones, mientras que los documentos comerciales y comprobantes residen en contenedores privados accesibles solo mediante enlaces firmados temporales.</p>
+
+        <h2>5. Transferencia de datos</h2>
+        <p>Los datos necesarios para completar una transacción se comparten estrictamente con la contraparte comercial (proveedor o comprador del pedido), con las paqueterías para fines de entrega y con la pasarela de pagos certificada (Mercado Pago) para procesar cobros tokenizados. No vendemos ni cedemos bases de datos a terceros.</p>
+
+        <h2>6. Derechos ARCO y revocación del consentimiento</h2>
+        <p>Usted tiene derecho a <strong>Acceder, Rectificar, Cancelar u Oponerse (Derechos ARCO)</strong> al tratamiento de sus datos personales, así como a revocar su consentimiento para comunicaciones promocionales. Puede actualizar sus datos directamente desde <em>Mi Cuenta → Perfil y cuenta</em> o solicitar el ejercicio de sus derechos ARCO mediante el canal de soporte administrativo de Trimexi.com, recibiendo respuesta dentro de los plazos legales establecidos por la LFPDPPP.</p>
+      </article>
+    </div>
+  </main>
+
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

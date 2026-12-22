@@ -1,0 +1,295 @@
+/* ══════════════════════════════════════════════════════════════
+   CATALOGO.CSS — Estilos para tarjetas de producto y filtros
+   ══════════════════════════════════════════════════════════════
+   Incluye:
+   - Grid de productos
+   - Tarjetas de producto
+   - Filtros rápidos (chips)
+   - Estados de producto (oferta, nuevo, agotado)
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Sección del catálogo ───────────────────────────────────── */
+.catalogo {
+  padding: var(--espaciado-3xl) 0;
+  background-color: var(--color-fondo);
+}
+
+/* ── Filtros rápidos (chips) ────────────────────────────────── */
+.filtros-rapidos {
+  display: flex;
+  gap: var(--espaciado-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--espaciado-xl);
+}
+
+.filtro-chip {
+  padding: var(--espaciado-sm) var(--espaciado-lg);
+  border: 1px solid var(--color-borde);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+  background: var(--color-fondo-blanco);
+  cursor: pointer;
+  transition: all var(--transicion);
+}
+
+.filtro-chip:hover {
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+.filtro-chip--activo {
+  background-color: var(--color-primario);
+  color: white;
+  border-color: var(--color-primario);
+}
+
+/* El chip activo conserva el texto en blanco al pasar el mouse */
+.filtro-chip--activo:hover,
+.filtro-chip--activo:focus-visible {
+  background-color: var(--color-primario-hover);
+  color: white;
+  border-color: var(--color-primario-hover);
+}
+
+/* ── Grid de productos ──────────────────────────────────────── */
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--espaciado-lg);
+}
+
+/* ── Tarjeta de producto (estilo Mercado Libre) ───────────────── */
+.producto-tarjeta {
+  background: var(--color-fondo-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde-lg);
+  overflow: hidden;
+  transition: all var(--transicion);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.producto-tarjeta:hover {
+  box-shadow: var(--sombra-lg);
+  transform: translateY(-3px);
+  border-color: var(--color-primario);
+}
+
+.producto-tarjeta__enlace {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Imagen del producto */
+.producto-tarjeta__imagen-contenedor {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--color-borde);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaciado-sm);
+}
+
+[data-tema="oscuro"] .producto-tarjeta__imagen-contenedor {
+  background-color: #121923;
+}
+
+.producto-tarjeta__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.producto-tarjeta:hover .producto-tarjeta__imagen {
+  transform: scale(1.04);
+}
+
+/* Galería en ficha del producto */
+.galeria-producto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-sm);
+}
+
+.galeria-producto__principal {
+  width: 100%;
+  height: 360px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--espaciado-md);
+}
+
+[data-tema="oscuro"] .galeria-producto__principal {
+  background-color: #121923;
+}
+
+.galeria-producto__principal img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.galeria-producto__miniaturas {
+  display: flex;
+  gap: var(--espaciado-sm);
+  flex-wrap: wrap;
+}
+
+.galeria-miniatura {
+  width: 68px;
+  height: 68px;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  background: var(--color-fondo-blanco);
+  padding: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.galeria-miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.galeria-miniatura--activa,
+.galeria-miniatura:hover {
+  border-color: var(--color-primario);
+}
+
+/* Etiquetas (oferta, nuevo, etc.) */
+.producto-tarjeta__etiqueta {
+  position: absolute;
+  top: var(--espaciado-sm);
+  left: var(--espaciado-sm);
+  padding: var(--espaciado-xs) var(--espaciado-sm);
+  border-radius: var(--radio-borde);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.producto-tarjeta__etiqueta--oferta {
+  background-color: var(--color-error);
+  color: white;
+}
+
+.producto-tarjeta__etiqueta--nuevo {
+  background-color: var(--color-acento);
+  color: white;
+}
+
+.producto-tarjeta__etiqueta--agotado {
+  background-color: var(--color-texto-secundario);
+  color: white;
+}
+
+/* Información del producto */
+.producto-tarjeta__info {
+  padding: var(--espaciado-md);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-sm);
+}
+
+.producto-tarjeta__nombre {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-texto);
+  line-height: 1.4;
+  /* Limitar a 2 líneas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.producto-tarjeta__precios {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.producto-tarjeta__precio-rango {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-primario);
+}
+
+.producto-tarjeta__precio-nota {
+  font-size: 0.75rem;
+  color: var(--color-texto-secundario);
+}
+
+.producto-tarjeta__minimo {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+}
+
+.producto-tarjeta__proveedor {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-xs);
+  font-size: 0.8rem;
+}
+
+.proveedor-nombre {
+  color: var(--color-secundario);
+  font-weight: 500;
+}
+
+.proveedor-verificado {
+  font-size: 0.85rem;
+}
+
+.producto-tarjeta__ubicacion {
+  font-size: 0.75rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Acciones de la tarjeta */
+.producto-tarjeta__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-sm);
+  padding: var(--espaciado-sm) var(--espaciado-md) var(--espaciado-md);
+  border-top: 1px solid var(--color-borde);
+}
+
+.producto-tarjeta__acciones .boton--primario {
+  flex: 1;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .productos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .productos-grid {
+    grid-template-columns: 1fr;
+  }
+}

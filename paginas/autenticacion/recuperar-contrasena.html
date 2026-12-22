@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperación de Contraseña — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      
+      
+    <section class="auth-contenedor">
+      <div class="auth-encabezado">
+        <h1>Recuperar Acceso</h1>
+        <p>Ingresa tu correo electrónico registrado para recibir un enlace temporal de un solo uso.</p>
+      </div>
+
+      <form id="form-recuperar" data-accion="solicitar-recuperacion-password">
+        <div class="campo">
+          <label class="campo__etiqueta" for="rec-correo">Correo electrónico registrado <span class="campo__obligatorio">*</span></label>
+          <input id="rec-correo" name="correo" type="email" class="campo__input" minlength="5" maxlength="50" required placeholder="usuario@empresa.com.mx">
+          <span class="campo__ayuda">El enlace temporal es emitido directamente por Supabase Auth.</span>
+        </div>
+        <button type="submit" class="boton boton--primario" style="width:100%;" data-accion="solicitar-recuperacion-password">Enviar enlace de recuperación</button>
+      </form>
+
+      <div class="auth-pie">
+        <a href="iniciar-sesion.html">Volver a iniciar sesión</a>
+      </div>
+    </section>
+    
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

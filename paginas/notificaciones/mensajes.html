@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensajería Directa B2B — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Mensajes B2B</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="mensajes"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Bandeja de Mensajes B2B</h1>
+        <p class="pagina-cabecera__subtitulo">Conversaciones directas vinculadas a productos, solicitudes de cotización o pedidos para mantener trazabilidad.</p>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="grid-mensajeria">
+        <div class="hilo-lista">
+          <div class="hilo-item hilo-item--activo" data-accion="abrir-hilo-mensaje">
+            <strong>Textiles Pacífico B2B</strong>
+            <p class="campo__ayuda">Pedido TMX-2026-000102 · 1 mensaje</p>
+          </div>
+          <div class="hilo-item" data-accion="abrir-hilo-mensaje">
+            <strong>TechDistribuidora MX</strong>
+            <p class="campo__ayuda">Producto Laptop ProBook 15.6"</p>
+          </div>
+        </div>
+        <div class="chat-panel">
+          <div class="chat-mensajes">
+            <div class="burbuja burbuja--enviada">
+              <strong>Tú (Distribuidora Norte):</strong><br>
+              Buen día, confirmamos recepción de número de guía. ¿Podrían adjuntar la factura PDF/XML?
+            </div>
+            <div class="burbuja burbuja--recibida">
+              <strong>Textiles Pacífico B2B:</strong><br>
+              Con gusto, en unos minutos subimos los archivos PDF y XML en el detalle del pedido.
+            </div>
+          </div>
+          <form class="chat-entrada" data-accion="enviar-mensaje-b2b">
+            <input type="text" class="campo__input" name="contenido" minlength="1" maxlength="2000" placeholder="Escribe un mensaje vinculado a esta operación…" required>
+            <button type="submit" class="boton boton--primario" data-accion="enviar-mensaje-b2b">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

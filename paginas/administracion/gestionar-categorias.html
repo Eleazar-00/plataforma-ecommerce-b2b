@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de Categorías — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+  <link rel="stylesheet" href="../../estilos/panel-admin.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="panel-admin.html">Admin</a> / <span>Categorías</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="admin" data-activo="gestionar-categorias"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Administración de Categorías y Subcategorías</h1>
+        <p class="pagina-cabecera__subtitulo">Organiza la jerarquía del catálogo. No se eliminan categorías con productos activos sin reasignación previa.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <button type="button" class="boton boton--primario" data-abrir-modal="modal-nueva-categoria">Nueva categoría</button>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Categoría</th><th>Categoría padre</th><th>Slug</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Electrónica</strong></td><td>— (Raíz)</td><td class="texto-mono">electronica</td><td><span class="estado-pill estado-pill--exito">Activa</span></td><td><button type="button" class="boton boton--borde boton--pequeno" data-accion="editar-categoria">Editar</button></td></tr>
+            <tr><td>↳ Laptops y Cómputo</td><td>Electrónica</td><td class="texto-mono">laptops-computo</td><td><span class="estado-pill estado-pill--exito">Activa</span></td><td><button type="button" class="boton boton--borde boton--pequeno" data-accion="editar-categoria">Editar</button></td></tr>
+            <tr><td><strong>Ropa y Textiles</strong></td><td>— (Raíz)</td><td class="texto-mono">ropa-textiles</td><td><span class="estado-pill estado-pill--exito">Activa</span></td><td><button type="button" class="boton boton--borde boton--pequeno" data-accion="editar-categoria">Editar</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-nueva-categoria" role="dialog" aria-modal="true">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera"><h3>Crear categoría / subcategoría</h3><button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button></div>
+        <form data-accion="guardar-categoria-admin">
+          <div class="modal-caja__cuerpo">
+            <div class="campo"><label class="campo__etiqueta">Nombre <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="nombre" minlength="2" maxlength="120" required placeholder="Ej. Ferretería Industrial"></div>
+            <div class="campo"><label class="campo__etiqueta">Categoría padre (opcional)</label><select class="campo__select" name="id_categoria_padre"><option value="">Ninguna (categoría principal)</option><option value="50000000-0000-0000-0000-000000000001">Electrónica</option><option value="50000000-0000-0000-0000-000000000003">Ropa y Textiles</option></select></div>
+            <div class="campo"><label class="campo__etiqueta">Descripción</label><textarea class="campo__textarea" name="descripcion" maxlength="500"></textarea></div>
+          </div>
+          <div class="modal-caja__pie">
+            <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+            <button type="submit" class="boton boton--primario" data-accion="guardar-categoria-admin">Guardar categoría</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

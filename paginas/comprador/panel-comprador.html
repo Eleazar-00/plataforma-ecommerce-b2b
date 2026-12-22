@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Principal del Comprador — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Panel del comprador</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="panel-comprador"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Panel Principal del Comprador</h1>
+        <p class="pagina-cabecera__subtitulo">Resumen de compras mayoristas, cotizaciones recibidas y notificaciones pendientes.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <a href="../busqueda/resultados-busqueda.html" class="boton boton--borde">Explorar catálogo</a>
+        <a href="../cotizaciones-pedidos/solicitar-cotizacion.html" class="boton boton--primario">Nueva solicitud de cotización</a>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Pedidos activos</span><span class="kpi-tarjeta__valor">2</span><span class="kpi-tarjeta__detalle">1 pendiente de pago · 1 enviado</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Cotizaciones recibidas</span><span class="kpi-tarjeta__valor">1</span><span class="kpi-tarjeta__detalle">Lista para comparar y aceptar</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Notificaciones sin leer</span><span class="kpi-tarjeta__valor">2</span><span class="kpi-tarjeta__detalle">Actualizaciones de envío y pago</span></div>
+      <div class="kpi-tarjeta"><span class="kpi-tarjeta__etiqueta">Perfil fiscal (M9)</span><span class="kpi-tarjeta__valor" style="font-size:1.15rem; color:var(--color-exito);">Completo</span><span class="kpi-tarjeta__detalle">IVA 16% configurado</span></div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="bloque-panel__cabecera">
+        <h2 class="bloque-panel__titulo">Pedidos recientes</h2>
+        <a href="../cotizaciones-pedidos/mis-pedidos.html" class="boton boton--borde boton--pequeno">Ver historial completo</a>
+      </div>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead>
+            <tr><th>Folio</th><th>Proveedor</th><th>Fecha</th><th class="texto-derecha">Total (MXN)</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="texto-mono">TMX-2026-000101</td>
+              <td>TechDistribuidora MX</td>
+              <td>2026-12-05</td>
+              <td class="texto-derecha">$161,472.00</td>
+              <td><span class="estado-pill estado-pill--advertencia">Pendiente de pago</span></td>
+              <td class="tabla-comercial__acciones">
+                <a href="../pagos/registrar-pago.html?folio=TMX-2026-000101" class="boton boton--primario boton--pequeno">Registrar pago</a>
+                <a href="../cotizaciones-pedidos/detalle-pedido.html?folio=TMX-2026-000101" class="boton boton--borde boton--pequeno">Detalle</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="texto-mono">TMX-2026-000102</td>
+              <td>Textiles Pacífico B2B</td>
+              <td>2026-12-01</td>
+              <td class="texto-derecha">$7,830.00</td>
+              <td><span class="estado-pill estado-pill--info">Enviado</span></td>
+              <td class="tabla-comercial__acciones">
+                <a href="../logistica/seguimiento-pedido.html?folio=TMX-2026-000102" class="boton boton--secundario boton--pequeno">Seguimiento</a>
+                <a href="../cotizaciones-pedidos/detalle-pedido.html?folio=TMX-2026-000102" class="boton boton--borde boton--pequeno">Detalle</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

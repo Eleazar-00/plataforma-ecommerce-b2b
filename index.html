@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trimexi.com — Plataforma B2B de comercio al mayoreo entre empresas en México. Conecta proveedores verificados con compradores mayoristas.">
+  <meta name="keywords" content="B2B, mayoreo, proveedores, comercio electrónico, México, compras al por mayor">
+  <meta name="author" content="Equipo Trimexi.com">
+
+  <title>Trimexi.com — Plataforma B2B de Comercio al Mayoreo</title>
+
+  <!--HOJAS DE ESTILO -->
+  <link rel="stylesheet" href="estilos/base.css">
+  <link rel="stylesheet" href="estilos/catalogo.css">
+
+  <!-- colocar archivo en imagenes/iconos/ -->
+  <link rel="icon" href="imagenes/iconos/favicon.svg" type="image/x-icon">
+</head>
+
+<body>
+
+  <!-- ENCABEZADO PRINCIPAL, Barra superior + Navegación 
+  Componente reutilizable: componentes/encabezado.html  -->
+  <header class="encabezado" id="encabezado-principal">
+
+    <!--  Barra superior (logo + búsqueda + acciones usuario) -->
+    <div class="barra-superior">
+      <div class="contenedor">
+
+        <!-- Marca (coloca tu archivo en imagenes/logos/logo.png, .jpg, .svg o .webp) -->
+        <a href="index.html" class="logo" title="Ir al inicio">
+          <img alt="Logo Trimexi.com" class="logo__imagen" data-logo-base="imagenes/logos/" style="display:none;">
+          <span class="logo__texto">Trimexi.com</span>
+        </a>
+
+        <!-- Barra de búsqueda (M3 — Búsqueda y filtros) -->
+        <form class="busqueda" id="form-busqueda" action="paginas/busqueda/resultados-busqueda.html" method="GET">
+          <div class="busqueda__grupo">
+            <select class="busqueda__categoria" id="busqueda-categoria" name="categoria" aria-label="Filtrar por categoría">
+              <option value="">Todas las categorías</option>
+              <!-- Las categorías se cargan dinámicamente desde datos/categorias.json -->
+            </select>
+            <input
+              type="search"
+              class="busqueda__input"
+              id="busqueda-input"
+              name="q"
+              maxlength="120"
+              placeholder="Buscar productos, proveedores o categorías…"
+              autocomplete="off"
+              aria-label="Buscar en Trimexi.com"
+            >
+            <button type="submit" class="busqueda__boton" aria-label="Buscar">
+              🔍
+            </button>
+          </div>
+        </form>
+
+        <!-- Acciones de usuario (sesión, carrito, notificaciones) -->
+        <div class="acciones-usuario">
+
+          <!-- Selector de tema (Modo Claro / Modo Oscuro) -->
+          <button type="button" class="boton-tema" id="boton-tema" aria-pressed="false" title="Alternar modo oscuro">🌙 Oscuro</button>
+
+          <!-- Estado: Visitante (sin sesión) -->
+          <div class="acciones-usuario__visitante" id="acciones-visitante">
+            <a href="paginas/autenticacion/iniciar-sesion.html" class="boton boton--secundario">
+              Iniciar Sesión
+            </a>
+            <a href="paginas/autenticacion/registro.html" class="boton boton--primario">
+              Registrarse Gratis
+            </a>
+          </div>
+
+          <!-- Estado: Usuario autenticado (oculto por defecto, se muestra con JS) -->
+          <div class="acciones-usuario__autenticado" id="acciones-autenticado" style="display: none;">
+
+            <!-- Notificaciones (M11) -->
+            <a href="paginas/notificaciones/notificaciones.html" class="icono-accion" title="Notificaciones" aria-label="Ver notificaciones">
+              🔔 <span class="insignia" id="contador-notificaciones">0</span>
+            </a>
+
+            <!-- Mensajes (M11) -->
+            <a href="paginas/notificaciones/mensajes.html" class="icono-accion" title="Mensajes" aria-label="Ver mensajes">
+              ✉️ <span class="insignia" id="contador-mensajes">0</span>
+            </a>
+
+            <!-- Carrito (M5) -->
+            <a href="paginas/carrito/carrito.html" class="icono-accion" title="Carrito de compras" aria-label="Ver carrito">
+              🛒 <span class="insignia" id="contador-carrito">0</span>
+            </a>
+
+            <!-- Menú de usuario -->
+            <div class="menu-usuario" id="menu-usuario">
+              <button class="menu-usuario__boton" id="boton-menu-usuario" aria-expanded="false" aria-haspopup="true">
+                <span class="menu-usuario__avatar" id="avatar-usuario">👤</span>
+                <span class="menu-usuario__nombre" id="nombre-usuario">Mi Cuenta</span>
+                <span class="menu-usuario__flecha">▼</span>
+              </button>
+
+              <!-- Desplegable del menú de usuario -->
+              <ul class="menu-usuario__desplegable" id="desplegable-usuario" role="menu">
+                <!-- Opciones comunes -->
+                <li role="menuitem"><a href="paginas/autenticacion/perfil-empresa.html">🏢 Mi Empresa</a></li>
+                <li role="menuitem"><a href="paginas/impuestos/perfil-fiscal.html">📋 Perfil Fiscal</a></li>
+
+                <!-- Opciones de Comprador -->
+                <li class="menu-separador" data-rol="comprador"></li>
+                <li role="menuitem" data-rol="comprador"><a href="paginas/cotizaciones-pedidos/mis-solicitudes.html">📝 Mis Solicitudes de Cotización</a></li>
+                <li role="menuitem" data-rol="comprador"><a href="paginas/cotizaciones-pedidos/mis-pedidos.html">📦 Mis Pedidos</a></li>
+                <li role="menuitem" data-rol="comprador"><a href="paginas/pagos/historial-pagos.html">💳 Historial de Pagos</a></li>
+
+                <!-- Opciones de Proveedor -->
+                <li class="menu-separador" data-rol="proveedor"></li>
+                <li role="menuitem" data-rol="proveedor"><a href="paginas/catalogo/mi-catalogo.html">📂 Mi Catálogo</a></li>
+                <li role="menuitem" data-rol="proveedor"><a href="paginas/catalogo/publicar-producto.html">➕ Publicar Producto</a></li>
+                <li role="menuitem" data-rol="proveedor"><a href="paginas/cotizaciones-pedidos/cotizaciones-recibidas.html">📨 Cotizaciones Recibidas</a></li>
+                <li role="menuitem" data-rol="proveedor"><a href="paginas/cotizaciones-pedidos/pedidos-recibidos.html">📥 Pedidos Recibidos</a></li>
+                <li role="menuitem" data-rol="proveedor"><a href="paginas/promociones/gestionar-promociones.html">🏷️ Mis Promociones</a></li>
+                <li role="menuitem" data-rol="proveedor"><a href="paginas/logistica/gestionar-envio.html">🚚 Gestionar Envíos</a></li>
+
+                <!-- Opciones de Administrador -->
+                <li class="menu-separador" data-rol="admin"></li>
+                <li role="menuitem" data-rol="admin"><a href="paginas/administracion/panel-admin.html">⚙️ Panel de Administración</a></li>
+
+                <!-- Cerrar sesión -->
+                <li class="menu-separador"></li>
+                <li role="menuitem"><a href="#" id="boton-cerrar-sesion">🚪 Cerrar Sesión</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div> <!-- /acciones-usuario -->
+      </div> <!-- /contenedor -->
+    </div> <!-- /barra-superior -->
+
+    <!-- ── Barra de navegación por categorías ── -->
+    <nav class="navegacion-categorias" id="nav-categorias" aria-label="Categorías principales">
+      <div class="contenedor">
+        <ul class="navegacion-categorias__lista" id="lista-categorias">
+          <!-- 
+            Las categorías se cargan dinámicamente desde datos/categorias.json
+            Ejemplo estático para maquetación:
+          -->
+          <li><a href="paginas/busqueda/resultados-busqueda.html?categoria=electronica" class="navegacion-categorias__enlace">Electrónica</a></li>
+          <li><a href="paginas/busqueda/resultados-busqueda.html?categoria=ropa-textiles" class="navegacion-categorias__enlace">Ropa y Textiles</a></li>
+          <li><a href="paginas/busqueda/resultados-busqueda.html?categoria=salud-belleza" class="navegacion-categorias__enlace">Salud y Belleza</a></li>
+          <li><a href="paginas/busqueda/resultados-busqueda.html?categoria=papeleria-oficina" class="navegacion-categorias__enlace">Papelería y Oficina</a></li>
+          <li><a href="paginas/promociones/promociones.html" class="navegacion-categorias__enlace navegacion-categorias__enlace--promo">Ofertas</a></li>
+        </ul>
+      </div>
+    </nav>
+
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL — Página de Inicio-->
+  <main class="principal" id="contenido-principal">
+
+    <!-- SECCIÓN 1: Banner / Hero — Propuesta de valor -->
+    <section class="hero" id="seccion-hero">
+      <div class="contenedor">
+        <div class="hero__contenido">
+          <h1 class="hero__titulo">
+            Conecta con proveedores verificados <br>
+            <span class="hero__subtitulo-resaltado">Compra al mayoreo a los mejores precios de México</span>
+          </h1>
+          <p class="hero__descripcion">
+            Plataforma B2B que conecta empresas compradoras con proveedores mayoristas verificados.
+            Encuentra productos al por mayor, solicita cotizaciones, compara precios por volumen
+            y gestiona tus pedidos en un solo lugar.
+          </p>
+          <div class="hero__acciones">
+            <a href="paginas/autenticacion/registro.html" class="boton boton--secundario boton--grande">
+              Registra tu Empresa Gratis
+            </a>
+            <a href="paginas/busqueda/resultados-busqueda.html" class="boton boton--secundario boton--grande">
+              Explorar Catálogo
+            </a>
+          </div>
+
+          <!-- Indicadores de confianza -->
+          <div class="hero__indicadores">
+            <div class="indicador">
+              <span class="indicador__numero">Próximamente</span>
+              <span class="indicador__texto">Proveedores Verificados</span>
+            </div>
+            <div class="indicador">
+              <span class="indicador__numero">Próximamente</span>
+              <span class="indicador__texto">Productos Disponibles</span>
+            </div>
+            <div class="indicador">
+              <span class="indicador__numero">Próximamente</span>
+              <span class="indicador__texto">Empresas Registradas</span>
+            </div>
+            <div class="indicador">
+              <span class="indicador__numero">32</span>
+              <span class="indicador__texto">Estados de México</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: Categorías destacadas
+         Muestra las categorías principales para navegación rápida-->
+    <section class="categorias-destacadas" id="seccion-categorias">
+      <div class="contenedor">
+        <h2 class="seccion__titulo">Explora por Categoría</h2>
+        <p class="seccion__subtitulo">Encuentra lo que necesitas entre miles de productos al mayoreo</p>
+
+        <div class="categorias-grid" id="grid-categorias">
+          <!-- 
+            Cada tarjeta de categoría se genera dinámicamente desde datos/categorias.json
+            Ejemplo estático para maquetación:
+          -->
+          <a href="#" class="categoria-tarjeta">
+            <div class="categoria-tarjeta__icono">💻</div>
+            <h3 class="categoria-tarjeta__nombre">Electrónica</h3>
+            <span class="categoria-tarjeta__conteo">Sin productos</span>
+          </a>
+
+          <a href="#" class="categoria-tarjeta">
+            <div class="categoria-tarjeta__icono">👕</div>
+            <h3 class="categoria-tarjeta__nombre">Ropa y Textiles</h3>
+            <span class="categoria-tarjeta__conteo">Sin productos</span>
+          </a>
+
+          <a href="#" class="categoria-tarjeta">
+            <div class="categoria-tarjeta__icono">💊</div>
+            <h3 class="categoria-tarjeta__nombre">Salud y Belleza</h3>
+            <span class="categoria-tarjeta__conteo">Sin productos</span>
+          </a>
+
+          <a href="#" class="categoria-tarjeta">
+            <div class="categoria-tarjeta__icono">📎</div>
+            <h3 class="categoria-tarjeta__nombre">Papelería y Oficina</h3>
+            <span class="categoria-tarjeta__conteo">Sin productos</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: Catálogo — Productos destacados
+         Visible para Visitantes y usuarios autenticados (M2, M3) -->
+    <section class="catalogo" id="seccion-catalogo">
+      <div class="contenedor">
+        <h2 class="seccion__titulo">Productos Destacados</h2>
+        <p class="seccion__subtitulo">Los productos más solicitados por empresas en México</p>
+
+        <!-- Filtros rápidos -->
+        <div class="filtros-rapidos" id="filtros-rapidos">
+          <button class="filtro-chip filtro-chip--activo" data-filtro="todos">Todos</button>
+          <button class="filtro-chip" data-filtro="mas-vendidos">Más Vendidos</button>
+          <button class="filtro-chip" data-filtro="nuevos">Nuevos</button>
+          <button class="filtro-chip" data-filtro="ofertas">En Oferta</button>
+        </div>
+
+        <!-- Grid de productos -->
+        <div class="productos-grid" id="grid-productos">
+          <!--TARJETA DE PRODUCTO — Componente reutilizable
+                                                            
+              Cada tarjeta muestra:                         
+              -Imagen del producto                         
+              -Nombre                                      
+              -Precio escalonado (rango mín–máx)           
+              -Cantidad mínima de compra                   
+              -Nombre del proveedor (verificado ✓)        
+              -Ubicación del proveedor                     
+              -Botón de cotización rápida                  
+                                                            
+              Los datos se cargan desde datos/productos.json-->
+
+          <!-- Producto 1 (ejemplo estático para maquetación) -->
+          <article class="producto-tarjeta" data-producto-id="PROD-001">
+            <a href="#" class="producto-tarjeta__enlace">
+              <div class="producto-tarjeta__imagen-contenedor">
+                <img src="imagenes/productos/placeholder-producto.svg" alt="Laptop Empresarial 15.6 pulgadas" class="producto-tarjeta__imagen" loading="lazy">
+                <span class="producto-tarjeta__etiqueta producto-tarjeta__etiqueta--oferta">-15%</span>
+              </div>
+              <div class="producto-tarjeta__info">
+                <h3 class="producto-tarjeta__nombre">Laptop Empresarial 15.6" — Intel i7, 16GB RAM</h3>
+                <div class="producto-tarjeta__precios">
+                  <span class="producto-tarjeta__precio-rango">$12,500 – $14,200 MXN</span>
+                  <span class="producto-tarjeta__precio-nota">Precio varía según volumen</span>
+                </div>
+                <div class="producto-tarjeta__minimo">
+                  📦 Pedido mínimo: <strong>10 unidades</strong>
+                </div>
+                <div class="producto-tarjeta__proveedor">
+                  <span class="proveedor-nombre">TechDistribuidora SA de CV</span>
+                  <span class="proveedor-verificado" title="Proveedor verificado">✅</span>
+                </div>
+                <div class="producto-tarjeta__ubicacion">
+                  📍 Monterrey, Nuevo León
+                </div>
+              </div>
+            </a>
+            <div class="producto-tarjeta__acciones">
+              <button class="boton boton--primario boton--pequeno" title="Solicitar cotización para este producto">
+                Solicitar Cotización
+              </button>
+              <button class="boton boton--icono" title="Agregar al carrito" aria-label="Agregar al carrito">
+                🛒
+              </button>
+            </div>
+          </article>
+
+          <!-- Producto 2 -->
+          <article class="producto-tarjeta" data-producto-id="PROD-002">
+            <a href="#" class="producto-tarjeta__enlace">
+              <div class="producto-tarjeta__imagen-contenedor">
+                <img src="imagenes/productos/placeholder-producto.svg" alt="Playeras Algodón Pima al mayoreo" class="producto-tarjeta__imagen" loading="lazy">
+              </div>
+              <div class="producto-tarjeta__info">
+                <h3 class="producto-tarjeta__nombre">Playeras Algodón Pima — Blanco, Negro, Gris (Paquete 100)</h3>
+                <div class="producto-tarjeta__precios">
+                  <span class="producto-tarjeta__precio-rango">$45 – $62 MXN / unidad</span>
+                  <span class="producto-tarjeta__precio-nota">Precio varía según volumen</span>
+                </div>
+                <div class="producto-tarjeta__minimo">
+                  📦 Pedido mínimo: <strong>100 unidades</strong>
+                </div>
+                <div class="producto-tarjeta__proveedor">
+                  <span class="proveedor-nombre">Textiles del Norte SA</span>
+                  <span class="proveedor-verificado" title="Proveedor verificado">✅</span>
+                </div>
+                <div class="producto-tarjeta__ubicacion">
+                  📍 Aguascalientes, Ags.
+                </div>
+              </div>
+            </a>
+            <div class="producto-tarjeta__acciones">
+              <button class="boton boton--primario boton--pequeno">Solicitar Cotización</button>
+              <button class="boton boton--icono" title="Agregar al carrito" aria-label="Agregar al carrito">🛒</button>
+            </div>
+          </article>
+
+          <!-- Producto 3 -->
+          <article class="producto-tarjeta" data-producto-id="PROD-003">
+            <a href="#" class="producto-tarjeta__enlace">
+              <div class="producto-tarjeta__imagen-contenedor">
+                <img src="imagenes/productos/placeholder-producto.svg" alt="Aceite de oliva extra virgen" class="producto-tarjeta__imagen" loading="lazy">
+                <span class="producto-tarjeta__etiqueta producto-tarjeta__etiqueta--nuevo">Nuevo</span>
+              </div>
+              <div class="producto-tarjeta__info">
+                <h3 class="producto-tarjeta__nombre">Aceite de Oliva Extra Virgen 1L — Caja 12 botellas</h3>
+                <div class="producto-tarjeta__precios">
+                  <span class="producto-tarjeta__precio-rango">$1,800 – $2,100 MXN / caja</span>
+                  <span class="producto-tarjeta__precio-nota">Precio varía según volumen</span>
+                </div>
+                <div class="producto-tarjeta__minimo">
+                  📦 Pedido mínimo: <strong>5 cajas</strong>
+                </div>
+                <div class="producto-tarjeta__proveedor">
+                  <span class="proveedor-nombre">Importadora Gourmet MX</span>
+                  <span class="proveedor-verificado" title="Proveedor verificado">✅</span>
+                </div>
+                <div class="producto-tarjeta__ubicacion">
+                  📍 CDMX, México
+                </div>
+              </div>
+            </a>
+            <div class="producto-tarjeta__acciones">
+              <button class="boton boton--primario boton--pequeno">Solicitar Cotización</button>
+              <button class="boton boton--icono" title="Agregar al carrito" aria-label="Agregar al carrito">🛒</button>
+            </div>
+          </article>
+
+          <!-- Producto 4 -->
+          <article class="producto-tarjeta" data-producto-id="PROD-004">
+            <a href="#" class="producto-tarjeta__enlace">
+              <div class="producto-tarjeta__imagen-contenedor">
+                <img src="imagenes/productos/placeholder-producto.svg" alt="Cemento Portland" class="producto-tarjeta__imagen" loading="lazy">
+              </div>
+              <div class="producto-tarjeta__info">
+                <h3 class="producto-tarjeta__nombre">Cemento Portland Gris 50kg — Tarima 40 sacos</h3>
+                <div class="producto-tarjeta__precios">
+                  <span class="producto-tarjeta__precio-rango">$165 – $195 MXN / saco</span>
+                  <span class="producto-tarjeta__precio-nota">Precio varía según volumen</span>
+                </div>
+                <div class="producto-tarjeta__minimo">
+                  📦 Pedido mínimo: <strong>40 sacos (1 tarima)</strong>
+                </div>
+                <div class="producto-tarjeta__proveedor">
+                  <span class="proveedor-nombre">Materiales Industriales SA</span>
+                  <span class="proveedor-verificado" title="Proveedor verificado">✅</span>
+                </div>
+                <div class="producto-tarjeta__ubicacion">
+                  📍 Guadalajara, Jalisco
+                </div>
+              </div>
+            </a>
+            <div class="producto-tarjeta__acciones">
+              <button class="boton boton--primario boton--pequeno">Solicitar Cotización</button>
+              <button class="boton boton--icono" title="Agregar al carrito" aria-label="Agregar al carrito">🛒</button>
+            </div>
+          </article>
+
+        </div> <!-- /productos-grid -->
+
+        <!-- Botón ver todo el catálogo -->
+        <div class="seccion__ver-mas">
+          <a href="paginas/busqueda/resultados-busqueda.html" class="boton boton--secundario boton--grande">
+            Ver Todo el Catálogo →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECCIÓN 4: Promociones activas (M4)
+         ════════════════════════════════════════════════════════════ -->
+    <section class="promociones-inicio" id="seccion-promociones">
+      <div class="contenedor">
+        <h2 class="seccion__titulo">Ofertas y Promociones</h2>
+        <p class="seccion__subtitulo">Descuentos por volumen y cupones exclusivos para empresas</p>
+
+        <div class="promociones-banner" id="banner-promociones">
+          <!--
+            Los banners de promociones se cargan desde datos/productos.json
+            filtrando los que tienen promoción activa.
+            Ejemplo estático:
+          -->
+          <div class="promo-tarjeta">
+            <div class="promo-tarjeta__contenido">
+              <span class="promo-tarjeta__etiqueta">Oferta por volumen</span>
+              <h3 class="promo-tarjeta__titulo">Electrónica al mayoreo</h3>
+              <p class="promo-tarjeta__descripcion">Hasta 25% de descuento en pedidos mayores a 50 unidades</p>
+              <a href="paginas/promociones/promociones.html" class="boton boton--primario boton--pequeno">Ver Ofertas</a>
+            </div>
+          </div>
+
+          <div class="promo-tarjeta">
+            <div class="promo-tarjeta__contenido">
+              <span class="promo-tarjeta__etiqueta">Cupón disponible</span>
+              <h3 class="promo-tarjeta__titulo">Nuevos registros</h3>
+              <p class="promo-tarjeta__descripcion">10% en tu primer pedido con el cupón BIENVENIDO10</p>
+              <a href="paginas/autenticacion/registro.html" class="boton boton--primario boton--pequeno">Registrarse</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECCIÓN 5: ¿Cómo funciona? — Proceso paso a paso
+         ════════════════════════════════════════════════════════════ -->
+    <section class="como-funciona" id="seccion-como-funciona">
+      <div class="contenedor">
+        <h2 class="seccion__titulo">¿Cómo funciona Trimexi.com?</h2>
+        <p class="seccion__subtitulo">Comprar al mayoreo nunca fue tan fácil</p>
+
+        <div class="pasos-grid">
+
+          <div class="paso">
+            <div class="paso__numero">1</div>
+            <div class="paso__icono">📝</div>
+            <h3 class="paso__titulo">Registra tu Empresa</h3>
+            <p class="paso__descripcion">
+              Crea tu cuenta empresarial gratuita. Los proveedores pasan por un proceso
+              de verificación para garantizar la confianza.
+            </p>
+          </div>
+
+          <div class="paso">
+            <div class="paso__numero">2</div>
+            <div class="paso__icono">🔍</div>
+            <h3 class="paso__titulo">Explora y Compara</h3>
+            <p class="paso__descripcion">
+              Busca productos, filtra por categoría, precio y ubicación.
+              Compara proveedores y precios por volumen.
+            </p>
+          </div>
+
+          <div class="paso">
+            <div class="paso__numero">3</div>
+            <div class="paso__icono">💬</div>
+            <h3 class="paso__titulo">Cotiza o Compra Directo</h3>
+            <p class="paso__descripcion">
+              Solicita cotizaciones personalizadas o agrega al carrito
+              para compra directa con precios escalonados.
+            </p>
+          </div>
+
+          <div class="paso">
+            <div class="paso__numero">4</div>
+            <div class="paso__icono">🚚</div>
+            <h3 class="paso__titulo">Recibe tu Pedido</h3>
+            <p class="paso__descripcion">
+              Registra tu pago, el proveedor confirma y gestiona el envío.
+              Sigue el estado de tu pedido en tiempo real.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECCIÓN 6: ¿Por qué elegirnos? — Beneficios
+         ════════════════════════════════════════════════════════════ -->
+    <section class="beneficios" id="seccion-beneficios">
+      <div class="contenedor">
+        <h2 class="seccion__titulo">¿Por qué elegir Trimexi.com?</h2>
+
+        <div class="beneficios-grid">
+          <div class="beneficio">
+            <div class="beneficio__icono">✅</div>
+            <h3 class="beneficio__titulo">Proveedores Verificados</h3>
+            <p class="beneficio__descripcion">Cada proveedor pasa por un proceso de verificación documental antes de poder publicar productos.</p>
+          </div>
+
+          <div class="beneficio">
+            <div class="beneficio__icono">📊</div>
+            <h3 class="beneficio__titulo">Precios por Volumen</h3>
+            <p class="beneficio__descripcion">Precios escalonados transparentes: mientras más compras, mejores precios obtienes.</p>
+          </div>
+
+          <div class="beneficio">
+            <div class="beneficio__icono">🔒</div>
+            <h3 class="beneficio__titulo">Transacciones Seguras</h3>
+            <p class="beneficio__descripcion">Conciliación de pagos con comprobante, facturación con CFDI y cumplimiento fiscal mexicano.</p>
+          </div>
+
+          <div class="beneficio">
+            <div class="beneficio__icono">🇲🇽</div>
+            <h3 class="beneficio__titulo">Hecho para México</h3>
+            <p class="beneficio__descripcion">IVA al 16%, validación de RFC, perfiles fiscales y logística adaptada al territorio nacional.</p>
+          </div>
+
+          <div class="beneficio">
+            <div class="beneficio__icono">💬</div>
+            <h3 class="beneficio__titulo">Comunicación Directa</h3>
+            <p class="beneficio__descripcion">Mensajería interna vinculada a cada operación: cotizaciones, pedidos e incidencias.</p>
+          </div>
+
+          <div class="beneficio">
+            <div class="beneficio__icono">📦</div>
+            <h3 class="beneficio__titulo">Gestión Completa</h3>
+            <p class="beneficio__descripcion">Desde la cotización hasta la entrega: catálogo, carrito, pedidos, pagos, envíos y seguimiento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECCIÓN 7: CTA — Llamada a la acción para proveedores
+         ════════════════════════════════════════════════════════════ -->
+    <section class="cta-proveedores" id="seccion-cta-proveedores">
+      <div class="contenedor">
+        <div class="cta-proveedores__contenido">
+          <h2 class="cta-proveedores__titulo">¿Eres Proveedor o Fabricante?</h2>
+          <p class="cta-proveedores__descripcion">
+            Publica tu catálogo, llega a miles de empresas compradoras en todo México,
+            recibe solicitudes de cotización y gestiona tus ventas al mayoreo desde un solo lugar.
+          </p>
+          <a href="paginas/autenticacion/registro.html" class="boton boton--primario boton--grande">
+            Comenzar a Vender →
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ╔══════════════════════════════════════════════════════════════╗
+       ║  PIE DE PÁGINA                                             ║
+       ║  Componente reutilizable: componentes/pie-pagina.html      ║
+       ╚══════════════════════════════════════════════════════════════╝ -->
+  <footer class="pie-pagina" id="pie-pagina">
+    <div class="contenedor">
+
+      <div class="pie-pagina__grid">
+
+        <!-- Columna 1: Acerca de -->
+        <div class="pie-pagina__columna">
+          <h4 class="pie-pagina__titulo">Trimexi.com</h4>
+          <p class="pie-pagina__descripcion">
+            Plataforma B2B de comercio electrónico al mayoreo.
+            Conectamos empresas compradoras con proveedores verificados en México.
+          </p>
+        </div>
+
+        <!-- Columna 2: Para Compradores -->
+        <div class="pie-pagina__columna">
+          <h4 class="pie-pagina__titulo">Para Compradores</h4>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="paginas/busqueda/resultados-busqueda.html">Explorar Catálogo</a></li>
+            <li><a href="paginas/cotizaciones-pedidos/solicitar-cotizacion.html">Solicitar Cotización</a></li>
+            <li><a href="paginas/cotizaciones-pedidos/mis-pedidos.html">Mis Pedidos</a></li>
+            <li><a href="paginas/autenticacion/registro.html">Registrarse</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Para Proveedores -->
+        <div class="pie-pagina__columna">
+          <h4 class="pie-pagina__titulo">Para Proveedores</h4>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="paginas/proveedor/panel-proveedor.html">Comenzar a Vender</a></li>
+            <li><a href="paginas/catalogo/publicar-producto.html">Publicar Producto</a></li>
+            <li><a href="paginas/cotizaciones-pedidos/cotizaciones-recibidas.html">Cotizaciones Recibidas</a></li>
+            <li><a href="paginas/logistica/gestionar-envio.html">Gestionar Envíos</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Soporte y Legal -->
+        <div class="pie-pagina__columna">
+          <h4 class="pie-pagina__titulo">Soporte y Legal</h4>
+          <ul class="pie-pagina__enlaces">
+            <li><a href="paginas/legal/preguntas-frecuentes.html">Centro de Ayuda (FAQ)</a></li>
+            <li><a href="paginas/legal/preguntas-frecuentes.html#contacto-soporte">Área de Soporte y Contacto</a></li>
+            <li><a href="paginas/legal/terminos-condiciones.html">Términos y Condiciones</a></li>
+            <li><a href="paginas/legal/aviso-privacidad.html">Política de Privacidad</a></li>
+            <li><a href="paginas/legal/politica-devoluciones.html">Política de Devoluciones</a></li>
+            <li><a href="paginas/legal/politica-envios.html">Política de Envíos</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Barra inferior -->
+      <div class="pie-pagina__barra-inferior">
+        <p>&copy; 2026 Trimexi.com - Todos los derechos reservados. Plataforma B2B de comercio al mayoreo.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCRIPTS
+       Cargados al final del body para no bloquear el renderizado.
+       ══════════════════════════════════════════════════════════════ -->
+  <script src="scripts/principal.js"></script>
+  <script src="scripts/catalogo.js"></script>
+
+  <script type="module" src="src/app/trimexiApp.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitácora de Auditoría — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/panel-admin.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <a href="panel-admin.html">Admin</a> / <span>Bitácora de auditoría</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="admin" data-activo="bitacora-auditoria"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Bitácora de Auditoría Administrativa</h1>
+        <p class="pagina-cabecera__subtitulo">Historial de solo lectura con todas las acciones administrativas ejecutadas en Trimexi.com.</p>
+      </div>
+    </div>
+
+    <div class="bitacora-inmutable-aviso">
+      Registro histórico inmutable: las políticas RLS y el trigger <code>trg_bitacora_inmutable</code> impiden editar o eliminar filas históricas.
+    </div>
+
+    <div class="bloque-panel">
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Fecha / Hora</th><th>Administrador</th><th>Acción</th><th>Entidad afectada</th><th>Motivo registrado</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="texto-mono">2026-12-05 18:10</td><td>Administrador Trimexi</td>
+              <td><span class="estado-pill estado-pill--exito">aprobar_proveedor</span></td>
+              <td class="texto-mono">empresa</td><td>Documentación fiscal y comercial verificada correctamente.</td>
+            </tr>
+            <tr>
+              <td class="texto-mono">2026-12-05 18:15</td><td>Administrador Trimexi</td>
+              <td><span class="estado-pill estado-pill--error">rechazar_proveedor</span></td>
+              <td class="texto-mono">empresa</td><td>Documentación fiscal incompleta o ilegible.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

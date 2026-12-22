@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de Promociones — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Promociones</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="proveedor" data-activo="gestionar-promociones"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Administración de Promociones y Cupones</h1>
+        <p class="pagina-cabecera__subtitulo">Configura descuentos temporales porcentuales o fijos y códigos promocionales con límites de uso.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <button type="button" class="boton boton--primario" data-abrir-modal="modal-nueva-promocion">Crear promoción</button>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Campaña</th><th>Tipo / Valor</th><th>Cupón</th><th>Vigencia</th><th>Usos</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Descuento Cierre de Trimestre Tech</td><td>Porcentaje (10%)</td><td class="texto-mono">TECH10B2B</td>
+              <td>2026-11-30 a 2027-02-03</td><td>0 / 100</td><td><span class="estado-pill estado-pill--exito">Activa</span></td>
+              <td><button type="button" class="boton boton--borde boton--pequeno" data-accion="pausar-promocion">Pausar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-nueva-promocion" role="dialog" aria-modal="true">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera"><h3>Nueva campaña promocional</h3><button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button></div>
+        <form data-accion="crear-promocion">
+          <div class="modal-caja__cuerpo">
+            <div class="formulario-grid">
+              <div class="campo campo--completo"><label class="campo__etiqueta">Nombre de la promoción <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="nombre" minlength="3" maxlength="160" required placeholder="Ej. Descuento cierre de mes"></div>
+              <div class="campo">
+                <label class="campo__etiqueta">Tipo de descuento <span class="campo__obligatorio">*</span></label>
+                <select class="campo__select" name="tipo_descuento" required>
+                  <option value="porcentaje">Porcentaje (&gt;0% y &lt;100%)</option>
+                  <option value="monto_fijo">Monto fijo (MXN)</option>
+                  <option value="volumen_adicional">Volumen adicional</option>
+                </select>
+              </div>
+              <div class="campo"><label class="campo__etiqueta">Valor del descuento <span class="campo__obligatorio">*</span></label><input type="number" step="0.01" min="0.01" max="9999999999.99" class="campo__input" name="valor_descuento" required placeholder="Ej. 10"></div>
+              <div class="campo"><label class="campo__etiqueta">Código de cupón (único)</label><input type="text" class="campo__input texto-mono" name="codigo_cupon" minlength="3" maxlength="60" pattern="[A-Za-z0-9_-]{3,60}" placeholder="Ej. MAYOREO15"></div>
+              <div class="campo"><label class="campo__etiqueta">Límite de usos</label><input type="number" min="1" max="2147483647" step="1" class="campo__input" name="limite_usos" value="50"></div>
+              <div class="campo"><label class="campo__etiqueta">Fecha inicio <span class="campo__obligatorio">*</span></label><input type="datetime-local" class="campo__input" name="fecha_inicio" required></div>
+              <div class="campo"><label class="campo__etiqueta">Fecha fin <span class="campo__obligatorio">*</span></label><input type="datetime-local" class="campo__input" name="fecha_fin" required></div>
+            </div>
+          </div>
+          <div class="modal-caja__pie">
+            <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+            <button type="submit" class="boton boton--primario" data-accion="crear-promocion">Guardar promoción</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

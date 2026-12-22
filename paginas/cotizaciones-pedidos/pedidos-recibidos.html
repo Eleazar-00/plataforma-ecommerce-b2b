@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de Pedidos y Ventas — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Pedidos y ventas</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="proveedor" data-activo="pedidos-recibidos"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Pedidos y Ventas Recibidas</h1>
+        <p class="pagina-cabecera__subtitulo">Confirma disponibilidad, descarga datos fiscales del comprador, adjunta factura PDF/XML y actualiza estados.</p>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Folio</th><th>Comprador y contacto</th><th>Fecha</th><th class="texto-derecha">Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="tbody-pedidos-recibidos">
+            <tr><td colspan="6">Cargando pedidos recibidos desde Supabase…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-factura" role="dialog" aria-modal="true">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera"><h3>Adjuntar factura PDF / XML del pedido</h3><button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button></div>
+        <form data-accion="subir-factura-proveedor">
+          <div class="modal-caja__cuerpo">
+            <p class="campo__ayuda" style="margin-bottom:0.75rem;">Los archivos se guardan en el bucket privado <code>facturas-fiscales</code>. Trimexi.com no timbra facturas ante el SAT.</p>
+            <div class="campo"><label class="campo__etiqueta">Archivo PDF *</label><input type="file" accept=".pdf" required></div>
+            <div class="campo"><label class="campo__etiqueta">Archivo XML *</label><input type="file" accept=".xml" required></div>
+          </div>
+          <div class="modal-caja__pie">
+            <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+            <button type="submit" class="boton boton--primario" data-accion="subir-factura-proveedor">Adjuntar factura</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

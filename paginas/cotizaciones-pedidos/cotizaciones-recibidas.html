@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Solicitudes y Cotizaciones — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Solicitudes y cotizaciones</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="proveedor" data-activo="cotizaciones-recibidas"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Solicitudes de Cotización Recibidas</h1>
+        <p class="pagina-cabecera__subtitulo">Revisa requerimientos de compradores en tus categorías y envía propuestas formales con precio, envío, plazo y vigencia.</p>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Comprador</th><th>Producto solicitado</th><th>Cantidad</th><th>Destino</th><th>Fecha deseada</th><th>Acción</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Distribuidora Norte</td><td>Camiseta Empresarial 100% Algodón con bordado</td>
+              <td>200 piezas</td><td>Monterrey, NL</td><td>2026-12-25</td>
+              <td><button type="button" class="boton boton--primario boton--pequeno" data-abrir-modal="modal-responder-rfq">Elaborar propuesta</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-fondo" id="modal-responder-rfq" role="dialog" aria-modal="true">
+      <div class="modal-caja">
+        <div class="modal-caja__cabecera"><h3>Enviar cotización formal</h3><button type="button" class="boton boton--borde boton--pequeno" data-cerrar-modal>✕</button></div>
+        <form data-accion="enviar-propuesta-cotizacion">
+          <div class="modal-caja__cuerpo">
+            <div class="formulario-grid">
+              <div class="campo"><label class="campo__etiqueta">Precio unitario ofertado (MXN) <span class="campo__obligatorio">*</span></label><input type="number" step="0.01" min="0.01" max="9999999999.99" class="campo__input" name="precio_ofertado" required placeholder="0.00"></div>
+              <div class="campo"><label class="campo__etiqueta">Costo de envío (MXN) <span class="campo__obligatorio">*</span></label><input type="number" step="0.01" min="0" max="9999999999.99" class="campo__input" name="costo_envio" value="0.00" required></div>
+              <div class="campo"><label class="campo__etiqueta">Plazo de entrega <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="plazo_entrega" minlength="2" maxlength="120" placeholder="Ej. 7 días hábiles" required></div>
+              <div class="campo"><label class="campo__etiqueta">Vigencia de la oferta <span class="campo__obligatorio">*</span></label><input type="datetime-local" class="campo__input" name="fecha_vigencia" required></div>
+              <div class="campo campo--completo"><label class="campo__etiqueta">Condiciones comerciales</label><textarea class="campo__textarea" name="condiciones_comerciales" maxlength="2000"></textarea></div>
+            </div>
+          </div>
+          <div class="modal-caja__pie">
+            <button type="button" class="boton boton--borde" data-cerrar-modal>Cancelar</button>
+            <button type="submit" class="boton boton--primario" data-accion="enviar-propuesta-cotizacion">Enviar cotización</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script src="../../scripts/cotizaciones.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

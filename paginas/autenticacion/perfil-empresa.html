@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil y Configuración de Cuenta — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Perfil y cuenta</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="perfil-empresa"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Perfil y Configuración de Cuenta</h1>
+        <p class="pagina-cabecera__subtitulo">Administra los datos del representante, información empresarial, roles asignados y estado de verificación.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <span class="estado-pill estado-pill--info">Rol: Comprador / Proveedor</span>
+        <span class="estado-pill estado-pill--exito">Verificación: Aprobada</span>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <form id="form-perfil-cuenta" data-accion="guardar-perfil-cuenta">
+        <div class="formulario-seccion">
+          <h2 class="formulario-seccion__titulo">Datos del representante</h2>
+          <div class="formulario-grid">
+            <div class="campo"><label class="campo__etiqueta">Nombre completo <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="nombre" value="Juan Pérez Martínez" minlength="3" maxlength="50" required></div>
+            <div class="campo"><label class="campo__etiqueta">Correo electrónico</label><input type="email" class="campo__input" name="correo" value="comprador@trimexi.test" maxlength="50" disabled></div>
+            <div class="campo"><label class="campo__etiqueta">Teléfono de contacto (10 dígitos) <span class="campo__obligatorio">*</span></label><input type="tel" class="campo__input" name="telefono" value="8180001001" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="10 dígitos"></div>
+            <div class="campo">
+              <label class="campo__etiqueta">Preferencias de notificación</label>
+              <label style="display:flex; gap:0.5rem; align-items:center; margin-top:0.4rem; font-size:0.88rem;">
+                <input type="checkbox" name="acepta_promociones" checked> Recibir alertas promocionales (las alertas operativas críticas no son desactivables)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="formulario-seccion">
+          <h2 class="formulario-seccion__titulo">Información empresarial</h2>
+          <div class="formulario-grid">
+            <div class="campo"><label class="campo__etiqueta">Razón social <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="razon_social" value="Distribuidora Comercial Norte SA de CV" minlength="3" maxlength="200" required></div>
+            <div class="campo"><label class="campo__etiqueta">Nombre comercial <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="nombre_comercial" value="Distribuidora Norte" minlength="2" maxlength="160" required></div>
+            <div class="campo"><label class="campo__etiqueta">RFC <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input texto-mono" name="rfc" value="DCN200101A01" minlength="12" maxlength="13" pattern="[A-Za-zÑñ&]{3,4}[0-9]{6}[A-Za-z0-9]{3}" required></div>
+            <div class="campo"><label class="campo__etiqueta">Teléfono comercial (10 dígitos) <span class="campo__obligatorio">*</span></label><input type="tel" class="campo__input" name="empresa_telefono" value="8180001001" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="10 dígitos"></div>
+            <div class="campo"><label class="campo__etiqueta">Ciudad <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="ciudad" value="Monterrey" minlength="2" maxlength="100" required></div>
+            <div class="campo"><label class="campo__etiqueta">Estado <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="estado" value="Nuevo León" minlength="2" maxlength="100" required></div>
+            <div class="campo campo--completo"><label class="campo__etiqueta">Dirección fiscal / comercial <span class="campo__obligatorio">*</span></label><input type="text" class="campo__input" name="direccion" value="Av. Constitución 1450, Col. Centro" minlength="5" maxlength="500" required></div>
+          </div>
+        </div>
+
+        <div class="formulario-acciones">
+          <a href="../impuestos/perfil-fiscal.html" class="boton boton--borde">Ir a Perfil Fiscal (M9)</a>
+          <button type="submit" class="boton boton--primario" data-accion="guardar-perfil-cuenta">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="bloque-panel" id="panel-perfil-terminos" style="margin-top:1rem;">
+      <div class="bloque-panel__cabecera">
+        <h2 class="bloque-panel__titulo">Términos, Condiciones y Aceptaciones Registradas</h2>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="../legal/terminos-condiciones.html" class="boton boton--borde boton--pequeno">Consultar Términos y Condiciones</a>
+          <a href="../legal/contrato-firma.html" class="boton boton--secundario boton--pequeno">Contratos y Firma Demostrativa</a>
+        </div>
+      </div>
+      <p class="campo__ayuda" id="perfil-terminos-estado" style="margin-bottom:0.75rem;">Verificando versión vigente aceptada…</p>
+      <div class="tabla-envoltura">
+        <table class="tabla-comercial">
+          <thead><tr><th>Tipo</th><th>Versión</th><th>Hash SHA-256</th><th>Fecha aceptación</th><th>Estado</th></tr></thead>
+          <tbody id="perfil-tbody-aceptaciones">
+            <tr><td colspan="5">Cargando historial de aceptaciones…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar Cotización (RFQ) — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Solicitar cotización</span></nav>
+      <div class="panel-layout">
+        <div id="trimexi-sidebar" data-rol="comprador" data-activo="solicitar-cotizacion"></div>
+        <section class="panel-contenido">
+          
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Publicar Solicitud de Cotización</h1>
+        <p class="pagina-cabecera__subtitulo">Describe el producto, volumen y destino para recibir propuestas formales de proveedores verificados.</p>
+      </div>
+      <div class="pagina-cabecera__acciones">
+        <a href="mis-solicitudes.html" class="boton boton--borde">Ver mis solicitudes</a>
+      </div>
+    </div>
+
+    <div class="bloque-panel">
+      <form id="form-solicitud-cotizacion" data-accion="crear-solicitud-cotizacion">
+        <div class="formulario-grid">
+          <div class="campo campo--completo">
+            <label class="campo__etiqueta" for="rfq-producto">Producto solicitado <span class="campo__obligatorio">*</span></label>
+            <input id="rfq-producto" name="producto_solicitado" type="text" class="campo__input" minlength="3" maxlength="200" required placeholder="Ej. Camiseta empresarial 100% algodón con bordado">
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="rfq-categoria">Categoría <span class="campo__obligatorio">*</span></label>
+            <select id="rfq-categoria" name="id_categoria" class="campo__select" required>
+              <option value="50000000-0000-0000-0000-000000000001">Electrónica</option>
+              <option value="50000000-0000-0000-0000-000000000003">Ropa y Textiles</option>
+              <option value="50000000-0000-0000-0000-000000000005">Papelería y Oficina</option>
+              <option value="50000000-0000-0000-0000-000000000006">Salud y Belleza</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="rfq-cantidad">Cantidad requerida (mín. 1) <span class="campo__obligatorio">*</span></label>
+            <input id="rfq-cantidad" name="cantidad" type="number" min="1" max="2147483647" step="1" class="campo__input" required placeholder="Ej. 200">
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="rfq-destino">Destino de entrega <span class="campo__obligatorio">*</span></label>
+            <input id="rfq-destino" name="destino" type="text" class="campo__input" minlength="5" maxlength="500" required placeholder="Ciudad, Estado y CP">
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="rfq-fecha">Fecha deseada de recepción <span class="campo__obligatorio">*</span></label>
+            <input id="rfq-fecha" name="fecha_deseada" type="date" class="campo__input" required>
+          </div>
+          <div class="campo campo--completo">
+            <label class="campo__etiqueta" for="rfq-especificaciones">Especificaciones técnicas y condiciones <span class="campo__obligatorio">*</span></label>
+            <textarea id="rfq-especificaciones" name="especificaciones" class="campo__textarea" minlength="10" maxlength="3000" required placeholder="Tallas, materiales, empaque, requisitos de entrega…"></textarea>
+          </div>
+        </div>
+        <div class="formulario-acciones">
+          <a href="../comprador/panel-comprador.html" class="boton boton--borde">Cancelar</a>
+          <button type="submit" class="boton boton--primario" data-accion="crear-solicitud-cotizacion">Publicar solicitud de cotización</button>
+        </div>
+      </form>
+    </div>
+    
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script src="../../scripts/cotizaciones.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

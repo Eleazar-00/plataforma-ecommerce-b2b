@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayuda, Preguntas Frecuentes y Contacto — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      <nav class="migas-pan" aria-label="Ubicación"><a href="../../index.html">Inicio</a> / <span>Preguntas frecuentes (FAQ)</span></nav>
+
+      <section class="documento-legal">
+        <h1>Ayuda y Preguntas Frecuentes (FAQ)</h1>
+        <p class="documento-legal__meta">
+          Respuestas claras sobre métodos de pago, seguridad criptográfica, facturación CFDI, seguimiento de pedidos, cupones y verificación de proveedores.
+          <a href="#contacto-soporte" class="boton boton--secundario boton--pequeno" style="margin-left:0.5rem;">¿Duda específica? Contáctanos ↓</a>
+        </p>
+
+        <h2>Métodos de pago y seguridad</h2>
+        <details class="faq-item" open>
+          <summary>¿Qué métodos de pago acepta Trimexi.com?</summary>
+          <div class="faq-item__cuerpo">
+            Puedes pagar tus pedidos mayoristas en línea mediante la <strong>pasarela segura Mercado Pago</strong> (tarjetas de crédito/débito con soporte 3D Secure 2 y Checkout Pro) o mediante <strong>transferencia bancaria SPEI</strong> y <strong>depósito bancario directo</strong> subiendo tu comprobante digital para conciliación del proveedor.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Trimexi.com guarda los datos de mi tarjeta bancaria?</summary>
+          <div class="faq-item__cuerpo">
+            No. Siguiendo los estándares <strong>PCI-DSS</strong>, los datos de tarjeta se ingresan exclusivamente en el entorno cifrado HTTPS/TLS de la pasarela de pagos. Trimexi.com nunca recibe ni almacena el número completo de tarjeta ni el código CVV/CVC; solo conserva el identificador de transacción y, cuando aplica, la marca y los últimos 4 dígitos.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo se confirma que mi pago con pasarela fue exitoso?</summary>
+          <div class="faq-item__cuerpo">
+            El pedido no se marca como pagado únicamente por regresar a la pantalla de éxito. El backend recibe la notificación <strong>Webhook</strong>, verifica su firma criptográfica <strong>HMAC-SHA256</strong> y consulta directamente la API oficial de Mercado Pago para confirmar coincidencia de pedido, importe exacto y moneda MXN antes de actualizar el estado.
+          </div>
+        </details>
+
+        <h2>Facturación electrónica (CFDI 4.0 y SAT)</h2>
+        <details class="faq-item">
+          <summary>¿Cómo solicito mi factura CFDI y qué datos necesito?</summary>
+          <div class="faq-item__cuerpo">
+            Registra tu RFC, razón social, régimen fiscal, código postal y uso de CFDI en <em>Mi Cuenta → Datos fiscales y CFDI</em>. Al confirmar cada pedido, esos datos se adjuntan automáticamente. <strong>Nunca te pediremos tu e.firma ni tus archivos .cer/.key del SAT.</strong>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué diferencia hay entre pago PUE y PPD (Complemento 2.0)?</summary>
+          <div class="faq-item__cuerpo">
+            Selecciona <strong>PUE</strong> cuando liquidas el pedido en una sola exhibición al momento de la compra. Selecciona <strong>PPD</strong> únicamente en operaciones diferidas o en parcialidades: en ese caso, al recibir cada pago el emisor debe expedir el <strong>Complemento para Recepción de Pagos 2.0</strong> a más tardar el quinto día natural del mes siguiente conforme a la Regla 2.7.1.32 de la RMF.
+          </div>
+        </details>
+
+        <h2>Pedidos, envíos y seguimiento</h2>
+        <details class="faq-item">
+          <summary>¿Por qué mi carrito se divide en pedidos separados?</summary>
+          <div class="faq-item__cuerpo">
+            En Trimexi.com cada proveedor gestiona su inventario, facturación y logística de forma independiente. Si agregas productos de dos proveedores distintos, el carrito los agrupa automáticamente para generar un pedido formal y un seguimiento de guía independiente por cada proveedor.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo doy seguimiento a mi envío y confirmo la recepción?</summary>
+          <div class="faq-item__cuerpo">
+            Una vez que el proveedor registra la paquetería y el número de guía, podrás ver el avance en <em>Seguimiento de envíos</em>. Cuando recibas la mercancía conforme, haz clic en <strong>Confirmar recepción</strong>; si detectas algún daño o faltante, puedes abrir una incidencia dentro de los primeros 5 días hábiles.
+          </div>
+        </details>
+
+        <h2>Cupones, precios por volumen y proveedores</h2>
+        <details class="faq-item">
+          <summary>¿Cómo funcionan los precios escalonados y cupones de descuento?</summary>
+          <div class="faq-item__cuerpo">
+            Cada producto mayorista muestra tramos de precio según la cantidad mínima de compra (MOQ). Al ajustar las unidades en el carrito, el precio unitario se recalcula automáticamente. Además, puedes aplicar códigos promocionales vigentes del proveedor durante la confirmación del pedido.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuánto tarda la verificación de un nuevo proveedor?</summary>
+          <div class="faq-item__cuerpo">
+            Al registrarte como Proveedor o Rol Dual y adjuntar tu constancia fiscal y comprobante de domicilio, tu expediente pasa a revisión del equipo de Administración. Una vez aprobado, recibirás una notificación y podrás publicar productos en el catálogo público y responder solicitudes de cotización.
+          </div>
+        </details>
+      </section>
+
+      <section class="documento-legal" id="contacto-soporte">
+        <div class="bloque-panel__cabecera" style="margin-bottom:0.75rem;">
+          <div>
+            <h2 style="margin-top:0;">Centro de Contacto y Soporte B2B</h2>
+            <p class="campo__ayuda">¿No encontraste respuesta en las preguntas frecuentes? Envíanos tu duda específica y te asignaremos un folio de atención.</p>
+          </div>
+          <span class="estado-pill estado-pill--info">Atención empresarial</span>
+        </div>
+
+        <div class="formulario-grid formulario-grid--3" style="margin-bottom:1.25rem;">
+          <div class="paso-pago-caja" style="margin-top:0;">
+            <strong>Soporte Operativo y Pedidos</strong>
+            <p class="campo__ayuda" style="margin:0.35rem 0;">Dudas sobre pagos, envíos, guías o incidencias de entrega.</p>
+            <span class="texto-mono" style="font-size:0.84rem;">soporte@trimexi.com</span>
+            <p class="campo__ayuda">Lun–Vie · 09:00 a 18:00 h (CDMX)</p>
+          </div>
+          <div class="paso-pago-caja" style="margin-top:0;">
+            <strong>Proveedores, CFDI y ARCO</strong>
+            <p class="campo__ayuda" style="margin:0.35rem 0;">Verificación de empresas, catálogos, facturación y privacidad.</p>
+            <span class="texto-mono" style="font-size:0.84rem;">proveedores@trimexi.com</span>
+            <p class="campo__ayuda">Respuesta estimada: &lt; 24 h hábiles</p>
+          </div>
+          <div class="paso-pago-caja" style="margin-top:0;">
+            <strong>Mensajería B2B en plataforma</strong>
+            <p class="campo__ayuda" style="margin:0.35rem 0;">Si ya tienes cuenta activa, también puedes escribir directo sobre un pedido.</p>
+            <a href="../notificaciones/mensajes.html" class="boton boton--borde boton--pequeno">Ir a Mensajes B2B →</a>
+          </div>
+        </div>
+
+        <form id="form-contacto-ayuda" data-accion="enviar-contacto-ayuda">
+          <div class="formulario-grid">
+            <div class="campo">
+              <label class="campo__etiqueta" for="contacto-nombre">Nombre completo <span class="campo__obligatorio">*</span></label>
+              <input id="contacto-nombre" name="nombre" type="text" class="campo__input" minlength="3" maxlength="120" required placeholder="Ej. Laura Mendoza García">
+            </div>
+
+            <div class="campo">
+              <label class="campo__etiqueta" for="contacto-correo">Correo electrónico de contacto <span class="campo__obligatorio">*</span></label>
+              <input id="contacto-correo" name="correo" type="email" class="campo__input" maxlength="50" required placeholder="nombre@empresa.com">
+              <span class="campo__ayuda">Máximo 50 caracteres.</span>
+            </div>
+
+            <div class="campo">
+              <label class="campo__etiqueta" for="contacto-telefono">Teléfono de contacto (10 dígitos)</label>
+              <input id="contacto-telefono" name="telefono" type="tel" class="campo__input texto-mono" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" placeholder="Ej. 5512345678">
+              <span class="campo__ayuda">Opcional. Si lo proporcionas, debe tener exactamente 10 dígitos.</span>
+            </div>
+
+            <div class="campo">
+              <label class="campo__etiqueta" for="contacto-empresa">Empresa / Razón Social</label>
+              <input id="contacto-empresa" name="empresa" type="text" class="campo__input" maxlength="150" placeholder="Opcional">
+            </div>
+
+            <div class="campo">
+              <label class="campo__etiqueta" for="contacto-tema">Tema de tu consulta <span class="campo__obligatorio">*</span></label>
+              <select id="contacto-tema" name="tema" class="campo__select" required>
+                <option value="">Selecciona un tema…</option>
+                <option value="Pagos y Pasarela">Pagos, SPEI, OTP o 3D Secure 2</option>
+                <option value="Facturación CFDI">Facturación electrónica (CFDI 4.0 / Complemento 2.0)</option>
+                <option value="Pedidos y Envíos">Pedidos, envíos, guías o devoluciones</option>
+                <option value="Verificación de Proveedor">Registro y verificación de proveedor</option>
+                <option value="Catálogo y Cotizaciones">Publicación de productos, variantes o cotizaciones</option>
+                <option value="Seguridad y Derechos ARCO">Seguridad de cuenta o Derechos ARCO</option>
+                <option value="Otro">Otro tema específico</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label class="campo__etiqueta" for="contacto-referencia">Folio de pedido o SKU relacionado</label>
+              <input id="contacto-referencia" name="referencia" type="text" class="campo__input texto-mono" maxlength="60" placeholder="Ej. PED-2026-0001 (opcional)">
+            </div>
+
+            <div class="campo campo--completo">
+              <label class="campo__etiqueta" for="contacto-mensaje">Describe tu duda específica <span class="campo__obligatorio">*</span></label>
+              <textarea id="contacto-mensaje" name="mensaje" class="campo__textarea" minlength="15" maxlength="1200" required placeholder="Cuéntanos qué necesitas resolver para darte una respuesta precisa…"></textarea>
+              <span class="campo__ayuda">Mínimo 15 caracteres, máximo 1,200.</span>
+            </div>
+          </div>
+
+          <div class="formulario-acciones">
+            <button type="submit" class="boton boton--primario">Enviar consulta de ayuda</button>
+          </div>
+        </form>
+
+        <div id="ayuda-contacto-resultado" style="display:none; margin-top:1rem;"></div>
+        <div id="ayuda-contacto-historial" style="margin-top:1.25rem;"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>

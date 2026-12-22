@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Empresa — Trimexi.com</title>
+  <link rel="stylesheet" href="../../estilos/base.css">
+  <link rel="stylesheet" href="../../estilos/paneles.css">
+  <link rel="stylesheet" href="../../estilos/formularios.css">
+</head>
+<body>
+  <div id="trimexi-header"></div>
+
+  <main class="principal" id="contenido-principal">
+    <div class="contenedor">
+      
+      
+    <section class="auth-contenedor auth-contenedor--amplio">
+      <div class="auth-encabezado">
+        <h1>Registro de Cuenta Empresarial</h1>
+        <p>Crea tu cuenta en Trimexi.com eligiendo el perfil comercial de tu organización.</p>
+      </div>
+
+      <form id="form-registro-empresa" data-accion="registrar-empresa-supabase">
+        <div class="formulario-seccion">
+          <h2 class="formulario-seccion__titulo">1. Tipo de cuenta empresarial</h2>
+          <div class="selector-roles">
+            <label class="tarjeta-rol">
+              <input type="radio" name="tipo_cuenta" value="comprador" checked>
+              <span class="tarjeta-rol__titulo">Empresa Compradora</span>
+              <span class="tarjeta-rol__desc">Acceso inmediato para comprar al mayoreo y solicitar cotizaciones.</span>
+            </label>
+            <label class="tarjeta-rol">
+              <input type="radio" name="tipo_cuenta" value="proveedor">
+              <span class="tarjeta-rol__titulo">Empresa Proveedora</span>
+              <span class="tarjeta-rol__desc">Requiere verificación administrativa antes de publicar mercancía.</span>
+            </label>
+            <label class="tarjeta-rol">
+              <input type="radio" name="tipo_cuenta" value="ambos">
+              <span class="tarjeta-rol__titulo">Rol Dual (Ambos)</span>
+              <span class="tarjeta-rol__desc">Opera como comprador de inmediato mientras se verifica tu perfil de proveedor.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="formulario-seccion">
+          <h2 class="formulario-seccion__titulo">2. Datos del representante y credenciales</h2>
+          <div class="formulario-grid">
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-nombre">Nombre completo <span class="campo__obligatorio">*</span></label>
+              <input id="reg-nombre" name="nombre" type="text" class="campo__input" minlength="3" maxlength="50" required placeholder="Ej. Juan Pérez Martínez">
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-correo">Correo electrónico corporativo <span class="campo__obligatorio">*</span></label>
+              <input id="reg-correo" name="correo" type="email" class="campo__input" minlength="5" maxlength="50" required placeholder="compras@miempresa.com.mx">
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-password">Contraseña <span class="campo__obligatorio">*</span></label>
+              <input id="reg-password" name="password" type="password" class="campo__input" minlength="8" maxlength="12" required placeholder="Entre 8 y 12 caracteres">
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-password2">Confirmar contraseña <span class="campo__obligatorio">*</span></label>
+              <input id="reg-password2" name="password_confirm" type="password" class="campo__input" minlength="8" maxlength="12" required placeholder="Repite la contraseña">
+            </div>
+          </div>
+        </div>
+
+        <div class="formulario-seccion">
+          <h2 class="formulario-seccion__titulo">3. Información comercial y fiscal</h2>
+          <div class="formulario-grid">
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-razon">Razón social <span class="campo__obligatorio">*</span></label>
+              <input id="reg-razon" name="razon_social" type="text" class="campo__input" minlength="3" maxlength="200" required placeholder="Ej. Comercializadora Norte SA de CV">
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-comercial">Nombre comercial <span class="campo__obligatorio">*</span></label>
+              <input id="reg-comercial" name="nombre_comercial" type="text" class="campo__input" minlength="2" maxlength="160" required placeholder="Ej. Comercializadora Norte">
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-rfc">RFC (12 o 13 caracteres) <span class="campo__obligatorio">*</span></label>
+              <input id="reg-rfc" name="rfc" type="text" class="campo__input texto-mono" minlength="12" maxlength="13" pattern="[A-Za-zÑñ&]{3,4}[0-9]{6}[A-Za-z0-9]{3}" required placeholder="Ej. DCN200101A01">
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-telefono">Teléfono comercial (10 dígitos) <span class="campo__obligatorio">*</span></label>
+              <input id="reg-telefono" name="telefono" type="tel" class="campo__input" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="Ej. 8180001001">
+            </div>
+            <div class="campo campo--completo">
+              <label class="campo__etiqueta" for="reg-direccion">Dirección física <span class="campo__obligatorio">*</span></label>
+              <input id="reg-direccion" name="direccion" type="text" class="campo__input" minlength="5" maxlength="500" required placeholder="Calle, número, colonia y referencias">
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-ciudad">Ciudad <span class="campo__obligatorio">*</span></label>
+              <input id="reg-ciudad" name="ciudad" type="text" class="campo__input" minlength="2" maxlength="100" required placeholder="Ej. Monterrey">
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="reg-estado">Estado <span class="campo__obligatorio">*</span></label>
+              <input id="reg-estado" name="estado" type="text" class="campo__input" minlength="2" maxlength="100" required placeholder="Ej. Nuevo León">
+            </div>
+          </div>
+        </div>
+
+        <div class="formulario-seccion" id="seccion-documentacion-proveedor" style="display:none;">
+          <h2 class="formulario-seccion__titulo">4. Documentación comercial de respaldo (Proveedores)</h2>
+          <div class="zona-archivo">
+            <p><strong>Adjunta constancia fiscal y comprobante de domicilio comercial (PDF, JPG o PNG, máx. 10 MB).</strong></p>
+            <p class="campo__ayuda">Se almacenará en el bucket privado <code>documentos-verificacion</code> para revisión administrativa.</p>
+            <input type="file" id="reg-documentos" name="documentos_verificacion" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+        </div>
+
+        <div class="formulario-seccion" id="seccion-terminos-registro">
+          <h2 class="formulario-seccion__titulo">5. Aceptación de Términos y Condiciones</h2>
+          <div class="campo">
+            <label style="display:flex; gap:0.55rem; align-items:flex-start; cursor:pointer;">
+              <input type="checkbox" id="reg-acepta-terminos" name="acepta_terminos" required style="margin-top:0.2rem;">
+              <span>
+                Declaro que he leído y acepto los <strong>Términos y Condiciones generales de uso de la plataforma</strong>
+                (<span id="reg-terminos-version" class="texto-mono">v1.0</span>). <span class="campo__obligatorio">*</span>
+                <br>
+                <a href="../legal/terminos-condiciones.html" target="_blank" rel="noopener">Consultar Términos y Condiciones completos</a>
+              </span>
+            </label>
+          </div>
+          <div class="campo">
+            <label style="display:flex; gap:0.55rem; align-items:flex-start; cursor:pointer;">
+              <input type="checkbox" id="reg-conoce-privacidad" name="conoce_privacidad" required style="margin-top:0.2rem;">
+              <span>
+                Manifiesto que he consultado el <strong>Aviso de Privacidad</strong> para el tratamiento de los datos de la cuenta empresarial (documento independiente; no autoriza comunicaciones promocionales opcionales). <span class="campo__obligatorio">*</span>
+                <br>
+                <a href="../legal/aviso-privacidad.html" target="_blank" rel="noopener">Consultar Aviso de Privacidad</a>
+              </span>
+            </label>
+          </div>
+          <span class="campo__ayuda">Tu aceptación quedará registrada con fecha del servidor, versión exacta y huella SHA-256 del documento.</span>
+        </div>
+
+        <div class="formulario-acciones">
+          <a href="../../index.html" class="boton boton--borde">Cancelar</a>
+          <button type="submit" class="boton boton--primario" data-accion="enviar-registro-empresa">Crear cuenta empresarial</button>
+        </div>
+      </form>
+
+      <div class="auth-pie">
+        ¿Ya tienes una cuenta registrada? <a href="iniciar-sesion.html">Iniciar sesión</a>
+      </div>
+    </section>
+    
+    </div>
+  </main>
+  <div id="trimexi-footer"></div>
+  <script src="../../scripts/principal.js"></script>
+  <script src="../../scripts/componentes.js"></script>
+  <script type="module" src="../../src/app/trimexiApp.js"></script>
+</body>
+</html>
